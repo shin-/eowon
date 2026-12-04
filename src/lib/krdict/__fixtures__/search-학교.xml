@@ -1,0 +1,913 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<channel>
+	<title>한국어 기초사전 개발 지원(Open API) - 사전 검색</title>
+	<link>https://krdict.korean.go.kr</link>
+	<description>한국어 기초사전 개발 지원(Open API) - 사전 검색 결과</description>
+	<lastBuildDate>20261204150122</lastBuildDate>
+	<total>32</total>
+	<start>1</start>
+	<num>10</num>
+	
+	
+	
+	<item>
+		
+		
+		<target_code>73276</target_code>
+		<word>학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>學校</origin>
+		
+		
+		<pronunciation>학꾜</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73276</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>일정한 목적, 교과 과정, 제도 등에 따라 학생을 교육하는 기관.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[school]]></trans_word>
+				<trans_dfn><![CDATA[An institution that educates students according to a specific purpose, curriculum, system, etc.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>84032</target_code>
+		<word>학교생활</word>
+		<sup_no>0</sup_no>
+		
+		<origin>學校生活</origin>
+		
+		
+		<pronunciation>학꾜생활</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84032</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>학생이 학교에서 학생으로서 활동하며 지내는 생활.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[school life; student life]]></trans_word>
+				<trans_dfn><![CDATA[A student's life in school. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>84031</target_code>
+		<word>학교 교육</word>
+		<sup_no>0</sup_no>
+		
+		<origin>學校敎育</origin>
+		
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos></pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84031</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>학교에서 받는 교육.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[school education; schooling]]></trans_word>
+				<trans_dfn><![CDATA[The education received in school. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>84153</target_code>
+		<word>학교장</word>
+		<sup_no>0</sup_no>
+		
+		<origin>學校長</origin>
+		
+		
+		<pronunciation>학꾜장</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=84153</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>초, 중, 고등학교에서 각 학교의 교육과 행정을 책임지고 학교를 대표하는 직위. 또는 그 직위에 있는 사람.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[principal ]]></trans_word>
+				<trans_dfn><![CDATA[A representative position in elementary school, middle school, or high school, responsible for the education and administration at the school, or the person in such a position. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>23380</target_code>
+		<word>고등학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>高等學校</origin>
+		
+		
+		<pronunciation>고등학꾜</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=23380</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>중학교를 졸업하거나 중학교를 졸업한 수준의 학력을 갖추면 갈 수 있는 학교.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[high school]]></trans_word>
+				<trans_dfn><![CDATA[A school which a middle school graduate or a person with equivalent qualifications goes to.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>66319</target_code>
+		<word>대학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>大學校</origin>
+		
+		
+		<pronunciation>대ː학꾜</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66319</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>고등학교를 졸업하고 진학하는 교육 기관. 또는 그런 기관이 들어 있는 건물과 시설.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[university; college]]></trans_word>
+				<trans_dfn><![CDATA[An institution offering the last stage of school education attended by high school graduates, or the building and facilities accommodating this institution.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>90646</target_code>
+		<word>여자 고등학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>女子高等學校</origin>
+		
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos></pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=90646</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>여학생만 다니는 고등학교.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[girls' high school]]></trans_word>
+				<trans_dfn><![CDATA[A high school where only female students attend.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>90648</target_code>
+		<word>여자 중학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>女子中學校</origin>
+		
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos></pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=90648</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>여학생만 다니는 중학교.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[girls' middle school]]></trans_word>
+				<trans_dfn><![CDATA[A middle school where only female students attend.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>30212</target_code>
+		<word>중학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>中學校</origin>
+		
+		
+		<pronunciation>중학꾜</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=30212</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>초등학교를 졸업하거나 초등학교를 졸업한 수준의 학력을 갖추면 갈 수 있는 학교.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[middle school]]></trans_word>
+				<trans_dfn><![CDATA[A school that can be attended by those who have graduated from elementary school or have the academic qualifications equivalent to an elementary school graduate.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>32791</target_code>
+		<word>초등학교</word>
+		<sup_no>0</sup_no>
+		
+		<origin>初等學校</origin>
+		
+		
+		<pronunciation>초등학꾜</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=32791</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>아동들에게 기본적인 교육을 실시하기 위한 학교. 만 여섯 살에 입학하여 육 년 동안 기본 교육을 받는다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[elementary school; primary school]]></trans_word>
+				<trans_dfn><![CDATA[A school for providing basic education to children. Children enter at the age of six and receive basic education for six years.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	
+	
+</channel>
+
+

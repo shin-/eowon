@@ -1,0 +1,2245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<channel>
+	<title>한국어 기초사전 개발 지원(Open API) - 사전 검색</title>
+	<link>https://krdict.korean.go.kr</link>
+	<description>한국어 기초사전 개발 지원(Open API) - 사전 검색 결과</description>
+	<lastBuildDate>20261204150126</lastBuildDate>
+	<total>320</total>
+	<start>2</start>
+	<num>20</num>
+	
+	
+	
+	<item>
+		
+		
+		<target_code>57303</target_code>
+		<word>발견하다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發見하다</origin>
+		
+		
+		<pronunciation>발견하다</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=57303</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>아직 찾아내지 못했거나 세상에 알려지지 않은 것을 처음으로 찾아내다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[discover; find]]></trans_word>
+				<trans_dfn><![CDATA[To find out for the first time a thing that has not been discovered yet or was unknown to the world.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>57992</target_code>
+		<word>발휘되다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發揮되다</origin>
+		
+		
+		<pronunciation>발휘되다/발휘뒈다</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=57992</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>재능이나 실력 등이 잘 나타나다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[be displayed; be exhibited]]></trans_word>
+				<trans_dfn><![CDATA[For a talent, capacity, etc., to be displayed. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>74631</target_code>
+		<word>재발하다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>再發하다</origin>
+		
+		
+		<pronunciation>재ː발하다</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74631</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>이전에 나타났던 사건이나 병 등이 다시 발생하다. 또는 다시 일어나다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[recur; reemerge]]></trans_word>
+				<trans_dfn><![CDATA[For an incident, disease, etc., that occurred in the past to break out or take place again.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		<sense>
+			<sense_order>2</sense_order>
+			<definition>이전에 보낸 것을 다시 보내다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[resend]]></trans_word>
+				<trans_dfn><![CDATA[To send again what was sent earlier.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>57199</target_code>
+		<word>발음</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發音</origin>
+		
+		
+		<pronunciation>바름</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=57199</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>말소리를 냄. 또는 그 말소리.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[pronunciation]]></trans_word>
+				<trans_dfn><![CDATA[The act of making a speech sound, or such a speech sound.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>66270</target_code>
+		<word>발표하다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發表하다</origin>
+		
+		
+		<pronunciation>발표하다</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=66270</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 사실이나 결과, 작품 등을 세상에 드러내어 널리 알리다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[publish; release; roll out]]></trans_word>
+				<trans_dfn><![CDATA[To reveal and announce a certain fact, result, work of art, etc., to the world.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>56796</target_code>
+		<word>발령</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發令</origin>
+		
+		
+		<pronunciation>발령</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=56796</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>직책이나 직위의 임명 또는 해임, 이동과 관련된 명령을 내림. 또는 그 명령.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[appointment]]></trans_word>
+				<trans_dfn><![CDATA[An act of issuing directives with regard to the appointment, dismissal, or transfer of a person to or from a certain position or title ; or such a directive. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		<sense>
+			<sense_order>2</sense_order>
+			<definition>위험하거나 긴급한 상황에 대한 경보를 내림.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[issuance ]]></trans_word>
+				<trans_dfn><![CDATA[An act of issuing a warning against danger or emergency. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>57956</target_code>
+		<word>발표자</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發表者</origin>
+		
+		
+		<pronunciation>발표자</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=57956</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 사실이나 의견, 입장을 공식적으로 드러내어 알리는 사람.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[speaker; presenter]]></trans_word>
+				<trans_dfn><![CDATA[A person who officially reveals and announces a certain fact, opinion or position.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>15873</target_code>
+		<word>발표되다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發表되다</origin>
+		
+		
+		<pronunciation>발표되다/발표뒈다</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15873</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 사실이나 결과, 작품 등이 공개적으로 세상에 드러나 알려지다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[be published; be released; be rolled out]]></trans_word>
+				<trans_dfn><![CDATA[For a certain fact, result, work of art, etc., to be revealed and announced to the world.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>72140</target_code>
+		<word>출발</word>
+		<sup_no>0</sup_no>
+		
+		<origin>出發</origin>
+		
+		
+		<pronunciation>출발</pronunciation>
+		
+		
+		<word_grade>초급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=72140</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 곳을 향하여 길을 떠남.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[departure; leaving]]></trans_word>
+				<trans_dfn><![CDATA[An act of leaving a place, heading for another place.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		<sense>
+			<sense_order>2</sense_order>
+			<definition>어떤 일을 시작함. 또는 그 시작.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[start; beginning; kick-off]]></trans_word>
+				<trans_dfn><![CDATA[An act of starting to do something, or such a start.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>70652</target_code>
+		<word>유발되다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>誘發되다</origin>
+		
+		
+		<pronunciation>유발되다/유발뒈다</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=70652</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 것이 원인이 되어 사건이나 현상이 일어나다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[be caused; be provoked; be triggered]]></trans_word>
+				<trans_dfn><![CDATA[For something to become the cause of another accident or phenomenon.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>56846</target_code>
+		<word>발사</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發射</origin>
+		
+		
+		<pronunciation>발싸</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=56846</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>활, 총, 대포, 로켓이나 전파, 음파 등을 쏘는 것.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[firing; launch; setting off ]]></trans_word>
+				<trans_dfn><![CDATA[An act of shooting an arrow, firing a gun or cannon, sending out a rocket, electric and sound waves, etc. ]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>69430</target_code>
+		<word>우발</word>
+		<sup_no>0</sup_no>
+		
+		<origin>偶發</origin>
+		
+		
+		<pronunciation>우ː발</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=69430</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 일이 우연히 일어남. 또는 우연히 일어난 일.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[accidental occurrence]]></trans_word>
+				<trans_dfn><![CDATA[The state of something happening accidentally; something that has happened accidentally.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>23461</target_code>
+		<word>개발 도상국</word>
+		<sup_no>0</sup_no>
+		
+		<origin>開發途上國</origin>
+		
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos></pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=23461</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>산업의 근대화와 경제 개발이 선진국에 비하여 뒤떨어진 나라.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[developing country]]></trans_word>
+				<trans_dfn><![CDATA[A country of which the industrial modernization and economic development are behind those of developed countries.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>73556</target_code>
+		<word>자발적</word>
+		<sup_no>2</sup_no>
+		
+		<origin>自發的</origin>
+		
+		
+		<pronunciation>자발쩍</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>관형사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=73556</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>남이 시키거나 부탁하지 않았는데도 자기 스스로 하는.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[voluntary]]></trans_word>
+				<trans_dfn><![CDATA[Doing something of one's own accord, without being ordered or requested to.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>56578</target_code>
+		<word>발급</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發給</origin>
+		
+		
+		<pronunciation>발급</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=56578</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>기관에서 증명서 등을 만들어 내줌.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[issue]]></trans_word>
+				<trans_dfn><![CDATA[The act of making and giving a certificate, etc., at an institution.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>74067</target_code>
+		<word>저개발국</word>
+		<sup_no>0</sup_no>
+		
+		<origin>低開發國</origin>
+		
+		
+		<pronunciation>저ː개발국</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=74067</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>산업의 근대화와 경제 개발이 선진국에 비하여 뒤떨어진 나라.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[least developed country]]></trans_word>
+				<trans_dfn><![CDATA[A country that is far behind industrialized countries in terms of modern industrialization and economic development.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>87757</target_code>
+		<word>휘발유</word>
+		<sup_no>0</sup_no>
+		
+		<origin>揮發油</origin>
+		
+		
+		<pronunciation>휘발류</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=87757</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>석유에서 뽑아낸, 자동차나 비행기 등의 연료로 쓰이는 액체.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[gasoline]]></trans_word>
+				<trans_dfn><![CDATA[A liquid extracted from petroleum and used as fuel for automobiles, airplanes, etc.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>15871</target_code>
+		<word>발전되다</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發展되다</origin>
+		
+		
+		<pronunciation>발쩐되다/발쩐뒈다</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>동사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=15871</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>더 좋은 상태나 더 높은 단계로 나아가게 되다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[be developed; be advanced]]></trans_word>
+				<trans_dfn><![CDATA[To move forward to a better state or higher step.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		<sense>
+			<sense_order>2</sense_order>
+			<definition>일이 어떤 방향으로 전개되다.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[be in progress; be developed]]></trans_word>
+				<trans_dfn><![CDATA[To unfold in a certain direction.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>56568</target_code>
+		<word>발견</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發見</origin>
+		
+		
+		<pronunciation>발견</pronunciation>
+		
+		
+		<word_grade>중급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=56568</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>아직 찾아내지 못했거나 세상에 알려지지 않은 것을 처음으로 찾아냄.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[discovery; detection]]></trans_word>
+				<trans_dfn><![CDATA[The act of finding out for the first time a thing that has not been discovered yet or was unknown to the world.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	<item>
+		
+		
+		<target_code>56604</target_code>
+		<word>발단</word>
+		<sup_no>0</sup_no>
+		
+		<origin>發端</origin>
+		
+		
+		<pronunciation>발딴</pronunciation>
+		
+		
+		<word_grade>고급</word_grade>
+		
+		<pos>명사</pos>
+		<link>https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=56604</link>
+		
+		
+		<sense>
+			<sense_order>1</sense_order>
+			<definition>어떤 일의 시작이나 실마리.</definition>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			<translation>
+				<trans_lang>
+				
+				
+				
+				
+				
+				
+				영어
+				
+				
+				
+				
+				
+				
+				</trans_lang>
+				<trans_word><![CDATA[beginning; root; source]]></trans_word>
+				<trans_dfn><![CDATA[The beginning or origin of something.]]></trans_dfn>
+			</translation>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		</sense>
+		
+		
+		
+
+		
+
+		
+
+		
+
+		
+	</item>
+	
+	
+	
+</channel>
+
+
