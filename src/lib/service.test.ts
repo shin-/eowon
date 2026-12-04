@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { getRelated, getWordResults } from "./service";
 import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
 
@@ -69,4 +69,11 @@ test("related: filters to entries containing the hanja and excludes by id, not s
 test("related: hasMore passes through", async () => {
   const page = await getRelated(fake({ related: [], hasMore: true }), { hanja: "發", sound: "발", page: 1 });
   expect(page.hasMore).toBe(true);
+});
+
+test("krdict errors on word lookup are logged on the server", async () => {
+  const spy = vi.spyOn(console, "error").mockImplementation(() => {});
+  await getWordResults(fake({ throws: new KrdictError("parse", "Malformed krdict response") }), "학교");
+  expect(spy).toHaveBeenCalledWith(expect.stringContaining("word lookup failed"), expect.objectContaining({ code: "parse" }));
+  spy.mockRestore();
 });

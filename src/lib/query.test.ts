@@ -7,3 +7,7 @@ test("normalizeQuery", () => {
   expect(normalizeQuery(undefined)).toBe("");
   expect(normalizeQuery("   ")).toBe("");
 });
+
+test("normalizeQuery composes decomposed (NFD) Hangul", () => {
+  expect(normalizeQuery("발전".normalize("NFD"))).toBe("발전");
+});

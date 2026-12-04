@@ -21,7 +21,7 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
   try {
     entries = await dict.lookupWord(q);
   } catch (err) {
-    if (!(err instanceof KrdictError)) console.error("word lookup failed", err);
+    console.error(`word lookup failed (q=${q})`, err);
     return { status: "error", message: errorMessage(err) };
   }
   if (entries.length === 0) return { status: "not-found" };
