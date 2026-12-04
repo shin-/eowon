@@ -1,5 +1,6 @@
 import { alignOrigins, hanjaAtWordPositions, type Breakdown } from "./breakdown/align";
 import { assignColors, headwordColors } from "./colors";
+import { dedupeEntries } from "./dedupe";
 import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
 
 /**
@@ -52,6 +53,7 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
     return { status: "error", message: errorMessage(err) };
   }
   if (entries.length === 0) return { status: "not-found" };
+  entries = dedupeEntries(entries);
   return {
     status: "ok",
     cards: entries.map((entry) => {
@@ -73,7 +75,7 @@ export async function getRelated(
 ): Promise<RelatedResult> {
   const page = await dict.wordsWithHanja(p.hanja, p.sound, p.page);
   return {
-    entries: page.entries
+    entries: dedupeEntries(page.entries)
       .filter((e) => e.origin?.includes(p.hanja) && e.id !== p.excludeId)
       .map((e) => ({ ...e, highlight: highlightFor(e, p.hanja) })),
     hasMore: page.hasMore,

@@ -115,3 +115,29 @@ test("cards carry character colors and headword colors computed on the server", 
   expect(r.status === "ok" && r.cards[0].colors).toEqual({ 語: 0, 源: 1, 原: 2 });
   expect(r.status === "ok" && r.cards[0].headwordColors).toEqual([0, null]);
 });
+
+test("entries with the same headword and Hanja collapse to the first (남성적 noun + determiner)", async () => {
+  const r = await getWordResults(
+    fake({ word: [e("37107", "남성적", "男性的"), e("37105", "남성적", "男性的"), e("1", "남성", "男聲")] }),
+    "남성적",
+  );
+  expect(r.status === "ok" && r.cards.map((c) => c.entry.id)).toEqual(["37107", "1"]);
+});
+
+test("homographs with different Hanja are all kept", async () => {
+  const r = await getWordResults(fake({ word: [e("1", "수도", "水道"), e("2", "수도", "首都"), e("3", "수도", "修道")] }), "수도");
+  expect(r.status === "ok" && r.cards).toHaveLength(3);
+});
+
+test("native duplicates (no origin) are not collapsed", async () => {
+  const r = await getWordResults(fake({ word: [e("1", "배", null), e("2", "배", null)] }), "배");
+  expect(r.status === "ok" && r.cards).toHaveLength(2);
+});
+
+test("related rows: duplicates of the same word and Hanja collapse to the first", async () => {
+  const page = await getRelated(
+    fake({ related: [e("37107", "남성적", "男性的"), e("37105", "남성적", "男性的"), e("9", "남성", "男性")] }),
+    { hanja: "男", sound: "남", page: 1 },
+  );
+  expect(page.entries.map((x) => x.id)).toEqual(["37107", "9"]);
+});

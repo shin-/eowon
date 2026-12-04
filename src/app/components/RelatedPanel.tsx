@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { RelatedResult, RelatedRow } from "@/lib/service";
+import { dedupeEntries } from "@/lib/dedupe";
 import { PALETTE } from "@/lib/palette";
 import { Colored } from "./Colored";
 
@@ -33,7 +34,7 @@ export function RelatedPanel({ hanja, sound, excludeId, color }: Props) {
       fetchRelated({ hanja, sound, excludeId }, page).then(
         (body) =>
           setState((s) => ({
-            entries: page === 1 ? body.entries : [...s.entries, ...body.entries],
+            entries: page === 1 ? body.entries : dedupeEntries([...s.entries, ...body.entries]),
             page,
             hasMore: body.hasMore,
             loading: false,
