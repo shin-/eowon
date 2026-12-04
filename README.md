@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eowon 語源
 
-## Getting Started
+A small personal web app for learning Sino-Korean vocabulary. Type a Korean word and it shows the Hanja behind it, with the Korean sound and English meaning of each character. Click a character to see other words that use it, so 발전, 발달 and 발명 end up connected through 發.
 
-First, run the development server:
+- Word data: the 국립국어원 [한국어기초사전 Open API](https://krdict.korean.go.kr/eng/openApi/openApiInfo) (krdict). This is a learners' dictionary of about 50,000 entries, so rarer compounds may be missing.
+- Character meanings: the Unicode [Unihan](https://www.unicode.org/charts/unihan.html) database, bundled as `data/hanja.json`. See `LICENSE-UNICODE.txt`.
+- Search history is kept in your browser's `localStorage` only.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Setup
+
+Requires Node.js 22 or later and a krdict API key.
+
+```sh
+cp .env.example .env.local   # then fill in KRDICT_API_KEY
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The key is only used on the server and never sent to the browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm test
+```
 
-## Learn More
+Tests use recorded krdict responses in `src/lib/krdict/__fixtures__/` and never call the live API. To re-record them (needs the key in `.env.local`):
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+npx tsx --env-file=.env.local scripts/record-fixtures.mts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Regenerating the character data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`data/hanja.json` is generated from a pinned Unihan release (see `VERSION` in the script) and committed:
 
-## Deploy on Vercel
+```sh
+npx tsx scripts/build-hanja.mts
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Self-hosting with Docker
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+docker build -t eowon .
+docker run -d --name eowon -p 3000:3000 -e KRDICT_API_KEY=your-key eowon
+```
+
+The key is passed at run time and is not baked into the image.
+
+**This app is meant for a home network.** It has no login. If you expose it to the internet, anyone who finds it can use up your krdict daily quota (50,000 calls) through it, even though they can't see the key. Put it behind a password at your reverse proxy (for example basic auth in Caddy, nginx or Traefik).
