@@ -16,6 +16,10 @@ jobs:
         username: ${{ vars.DOCKERHUB_USERNAME }}
         password: ${{ secrets.DOCKERHUB_TOKEN }}
     - name: Build the Docker image
-      run: docker build . --file Dockerfile --tag ${{ vars.DOCKERHUB_USERNAME }}/eowon:latest
+      run: docker build . --file Dockerfile --tag ${{ vars.DOCKERHUB_USERNAME }}/eowon:${{ github.sha }}
+    - name: Tag image
+      run: docker tag ${{ vars.DOCKERHUB_USERNAME }}/eowon:${{ github.sha }} ${{ vars.DOCKERHUB_USERNAME }}/eowon:latest
     - name: Push to Docker Hub
       run: docker push ${{ vars.DOCKERHUB_USERNAME }}/eowon:latest
+    - name: Push to Docker Hub (SHA)
+      run: docker push ${{ vars.DOCKERHUB_USERNAME }}/eowon:${{ github.sha }}
