@@ -2,39 +2,55 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import type { DictEntry } from "@/lib/krdict/types";
+import type { DictEntry, RelatedPage } from "@/lib/krdict/types";
 
 type State = { entries: DictEntry[]; page: number; hasMore: boolean; loading: boolean; error: string | null };
+type Props = { hanja: string; sound: string; excludeId: string };
 
-export function RelatedPanel({ hanja, sound, excludeId }: { hanja: string; sound: string; excludeId: string }) {
+const FAILED = "Couldn't load related words.";
+
+async function fetchRelated({ hanja, sound, excludeId }: Props, page: number): Promise<RelatedPage> {
+  const params = new URLSearchParams({ hanja, sound, page: String(page), exclude: excludeId });
+  let res: Response;
+  let body: (RelatedPage & { error?: string }) | null = null;
+  try {
+    res = await fetch(`/api/related?${params}`);
+    body = await res.json();
+  } catch {
+    throw new Error(FAILED);
+  }
+  if (!res.ok || !body) throw new Error(body?.error ?? FAILED);
+  return body;
+}
+
+export function RelatedPanel({ hanja, sound, excludeId }: Props) {
   const [state, setState] = useState<State>({ entries: [], page: 0, hasMore: false, loading: true, error: null });
 
-  const load = useCallback(
-    async (page: number) => {
-      setState((s) => ({ ...s, loading: true, error: null }));
-      const params = new URLSearchParams({ hanja, sound, page: String(page), exclude: excludeId });
-      try {
-        const res = await fetch(`/api/related?${params}`);
-        const body = await res.json();
-        if (!res.ok) throw new Error(body.error ?? "Couldn't load related words.");
-        setState((s) => ({
-          entries: page === 1 ? body.entries : [...s.entries, ...body.entries],
-          page,
-          hasMore: body.hasMore,
-          loading: false,
-          error: null,
-        }));
-      } catch (err) {
-        const message = err instanceof Error ? err.message : "Couldn't load related words.";
-        setState((s) => ({ ...s, loading: false, error: message }));
-      }
-    },
+  const fetchPage = useCallback(
+    (page: number) =>
+      fetchRelated({ hanja, sound, excludeId }, page).then(
+        (body) =>
+          setState((s) => ({
+            entries: page === 1 ? body.entries : [...s.entries, ...body.entries],
+            page,
+            hasMore: body.hasMore,
+            loading: false,
+            error: null,
+          })),
+        (err: Error) => setState((s) => ({ ...s, loading: false, error: err.message })),
+      ),
     [hanja, sound, excludeId],
   );
 
+  // Initial state is already "loading", so the first page needs no state update before fetching.
   useEffect(() => {
-    void load(1);
-  }, [load]);
+    void fetchPage(1);
+  }, [fetchPage]);
+
+  const load = (page: number) => {
+    setState((s) => ({ ...s, loading: true, error: null }));
+    void fetchPage(page);
+  };
 
   return (
     <section className="mt-4 rounded-lg border border-stone-200 bg-stone-100/60 p-4 dark:border-stone-800 dark:bg-stone-900/60">
@@ -60,7 +76,7 @@ export function RelatedPanel({ hanja, sound, excludeId }: { hanja: string; sound
       {state.error && (
         <p className="mt-2 text-sm text-red-700 dark:text-red-400">
           {state.error}{" "}
-          <button type="button" className="underline" onClick={() => void load(state.page + 1 || 1)}>
+          <button type="button" className="underline" onClick={() => load(state.page + 1)}>
             Retry
           </button>
         </p>
@@ -69,7 +85,7 @@ export function RelatedPanel({ hanja, sound, excludeId }: { hanja: string; sound
       {!state.loading && !state.error && state.hasMore && (
         <button
           type="button"
-          onClick={() => void load(state.page + 1)}
+          onClick={() => load(state.page + 1)}
           className="mt-3 rounded-md border border-stone-300 px-3 py-1 text-sm hover:bg-white dark:border-stone-700 dark:hover:bg-stone-800"
         >
           View more

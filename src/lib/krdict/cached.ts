@@ -3,7 +3,7 @@ import type { Dictionary } from "./types";
 type Options = { ttlMs: number; maxEntries: number; now?: () => number };
 
 /** In-memory cache of successful dictionary responses. Errors pass through uncached. */
-export function createCachedDictionary(inner: Dictionary, { ttlMs, maxEntries, now = Date.now }: Options): Dictionary {
+export function createCachedDictionary(inner: Dictionary, { ttlMs, maxEntries, now = () => performance.now() }: Options): Dictionary {
   const store = new Map<string, { at: number; value: unknown }>();
 
   async function cached<T>(key: string, load: () => Promise<T>): Promise<T> {

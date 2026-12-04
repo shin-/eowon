@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { getDictionary } from "@/lib/dictionary";
 import { normalizeQuery } from "@/lib/query";
 import { getWordResults } from "@/lib/service";
+import { RecentSearches } from "./components/RecentSearches";
+import { RecordSearch } from "./components/RecordSearch";
 import { SearchBox } from "./components/SearchBox";
 import { WordCards } from "./components/WordCards";
 
@@ -23,6 +25,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/">["searchP
   return (
     <>
       <SearchBox key={`search:${q}`} initial={q} />
+      <RecentSearches />
       {q && (
         <Suspense key={`lookup:${q}`} fallback={<p className="text-stone-500">Looking up {q}…</p>}>
           <Lookup q={q} />
@@ -47,5 +50,10 @@ async function Lookup({ q }: { q: string }) {
   if (result.status === "not-found") {
     return <p className="text-stone-600">No dictionary entry found for “{q}”.</p>;
   }
-  return <WordCards key={q} cards={result.cards} />;
+  return (
+    <>
+      <RecordSearch q={q} />
+      <WordCards key={q} cards={result.cards} />
+    </>
+  );
 }
