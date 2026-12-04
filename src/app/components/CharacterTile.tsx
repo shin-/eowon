@@ -32,7 +32,7 @@ export function CharacterTile({
       <span className={`font-hanja text-4xl leading-none ${tint}`}>{segment.char}</span>
       <span className={`text-base ${tint}`}>
         {segment.syllable}
-        {segment.dictReading && <span className="opacity-70"> ({segment.dictReading})</span>}
+        {segment.dictReading && <span className="text-sm"> ({segment.dictReading})</span>}
       </span>
       {segment.gloss && <span className="text-xs leading-snug text-stone-600 dark:text-stone-400">{segment.gloss}</span>}
     </button>

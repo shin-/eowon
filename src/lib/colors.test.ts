@@ -4,9 +4,9 @@ import { assignColors, headwordColors, PALETTE } from "./colors";
 
 const b = (w: string, o: string) => alignOrigins(w, o);
 
-test("palette has six light/dark color classes", () => {
+test("palette has six distinct colors", () => {
   expect(PALETTE).toHaveLength(6);
-  for (const c of PALETTE) expect(c).toMatch(/^text-\w+-600 dark:text-\w+-400$/);
+  expect(new Set(PALETTE).size).toBe(6);
 });
 
 test("first-appearance order, shared char keeps one color across spellings", () => {
@@ -41,4 +41,8 @@ test("headwordColors colors only syllables all spellings agree on", () => {
 test("headwordColors with no aligned spelling is all null", () => {
   const bd = b("발전", "發展的");
   expect(headwordColors("발전", bd, assignColors(bd))).toEqual([null, null]);
+});
+
+test("light mode uses the 700 shade (≥ ~5:1 on white for small text), dark mode the 400 shade", () => {
+  for (const c of PALETTE) expect(c).toMatch(/^text-(\w+)-700 dark:text-\1-400$/);
 });
