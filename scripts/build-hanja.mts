@@ -2,7 +2,7 @@
 // Run: npx tsx scripts/build-hanja.mts
 import { mkdirSync, writeFileSync } from "node:fs";
 import { unzipSync, strFromU8 } from "fflate";
-import { parseUnihanReadings } from "../src/lib/hanja/unihan.ts";
+import { parseUnihanReadings } from "../src/lib/hanja/unihan";
 
 const VERSION = "17.0.0";
 const url = `https://www.unicode.org/Public/${VERSION}/ucd/Unihan.zip`;
