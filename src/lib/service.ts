@@ -1,13 +1,12 @@
-import { alignWord, type Breakdown } from "./breakdown/align";
+import { alignOrigins, type Breakdown } from "./breakdown/align";
 import { KrdictError, type DictEntry, type Dictionary, type RelatedPage } from "./krdict/types";
 
-export type WordCard = { entry: DictEntry; breakdown: Breakdown | null /* null = no Hanja origin */ };
+/** breakdowns: one per alternative origin spelling; empty = no Hanja origin. */
+export type WordCard = { entry: DictEntry; breakdowns: Breakdown[] };
 export type WordResult =
   | { status: "ok"; cards: WordCard[] }
   | { status: "not-found" }
   | { status: "error"; message: string };
-
-const HAN = /\p{Script=Han}/u;
 
 export function errorMessage(err: unknown): string {
   const code = err instanceof KrdictError ? err.code : "";
@@ -29,7 +28,7 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
     status: "ok",
     cards: entries.map((entry) => ({
       entry,
-      breakdown: entry.origin && HAN.test(entry.origin) ? alignWord(entry.word, entry.origin) : null,
+      breakdowns: alignOrigins(entry.word, entry.origin),
     })),
   };
 }

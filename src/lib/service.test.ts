@@ -23,17 +23,29 @@ test("homographs become separate cards, in dictionary order", async () => {
 
 test("cards carry an aligned breakdown", async () => {
   const r = await getWordResults(fake({ word: [e("1", "발전", "發展")] }), "발전");
-  expect(r.status === "ok" && r.cards[0].breakdown?.aligned).toBe(true);
+  expect(r.status === "ok" && r.cards[0].breakdowns.map((b) => b.aligned)).toEqual([true]);
 });
 
-test("native word -> card with null breakdown", async () => {
+test("native word -> card with no breakdowns", async () => {
   const r = await getWordResults(fake({ word: [e("3", "하늘", null)] }), "하늘");
-  expect(r.status === "ok" && r.cards[0].breakdown).toBeNull();
+  expect(r.status === "ok" && r.cards[0].breakdowns).toEqual([]);
 });
 
-test("loanword-style origin without Hanja -> null breakdown", async () => {
+test("loanword-style origin without Hanja -> no breakdowns", async () => {
   const r = await getWordResults(fake({ word: [e("4", "버스", "bus")] }), "버스");
-  expect(r.status === "ok" && r.cards[0].breakdown).toBeNull();
+  expect(r.status === "ok" && r.cards[0].breakdowns).toEqual([]);
+});
+
+test("slash-separated alternative origins give one aligned breakdown each (어원 語源/語原)", async () => {
+  const r = await getWordResults(fake({ word: [e("67049", "어원", "語源/語原")] }), "어원");
+  const chars = r.status === "ok" &&
+    r.cards[0].breakdowns.map((b) => (b.aligned ? b.segments.map((s) => (s.kind === "hanja" ? s.char : s.text)).join("") : null));
+  expect(chars).toEqual(["語源", "語原"]);
+});
+
+test("alternatives tolerate spaces around the slash and drop empty parts", async () => {
+  const r = await getWordResults(fake({ word: [e("1", "어원", " 語源 / 語原 /")] }), "어원");
+  expect(r.status === "ok" && r.cards[0].breakdowns.map((b) => b.aligned)).toEqual([true, true]);
 });
 
 test("nothing found (e.g. English input)", async () => {

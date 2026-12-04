@@ -88,3 +88,17 @@ export function alignWord(word: string, origin: string): Breakdown {
   if (j !== dst.length) return fallback;
   return { aligned: true, segments };
 }
+
+/**
+ * Breakdowns for every alternative spelling in a krdict origin. krdict separates
+ * alternatives with "/" (어원: 語源/語原). Parts without Hanja are skipped, so a
+ * purely native or foreign origin gives an empty list.
+ */
+export function alignOrigins(word: string, origin: string | null): Breakdown[] {
+  if (!origin) return [];
+  return origin
+    .split("/")
+    .map((part) => part.trim())
+    .filter((part) => HAN.test(part))
+    .map((part) => alignWord(word, part));
+}

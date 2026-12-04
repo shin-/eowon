@@ -96,3 +96,8 @@ test("HTTP error status -> KrdictError network", async () => {
   const d = createKrdictDictionary("K", async () => new Response("bad gateway", { status: 502 }));
   await expect(d.lookupWord("학교")).rejects.toMatchObject({ code: "network" });
 });
+
+test("어원: origin with slash-separated alternatives is kept verbatim", () => {
+  const e = parseSearchResponse(fx("search-어원.xml")).entries.find((e) => e.word === "어원")!;
+  expect(e.origin).toBe("語源/語原");
+});
