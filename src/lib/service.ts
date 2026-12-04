@@ -5,7 +5,7 @@ import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
 
 /**
  * breakdowns: one per alternative origin spelling; empty = no Hanja origin.
- * colors: palette index per Hanja; headwordColors: palette index per code point of the word.
+ * colors: palette index per Hanja in this card, assigned page-wide; headwordColors: palette index per code point of the word.
  */
 export type WordCard = {
   entry: DictEntry;
@@ -54,11 +54,18 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
   }
   if (entries.length === 0) return { status: "not-found" };
   entries = dedupeEntries(entries);
+  // One color map for the whole page, so a Hanja keeps its color across cards and different Hanja differ.
+  const pageColors = new Map<string, number>();
   return {
     status: "ok",
     cards: entries.map((entry) => {
       const breakdowns = alignOrigins(entry.word, entry.origin);
-      const colors = assignColors(breakdowns);
+      assignColors(breakdowns, pageColors);
+      const colors = new Map(
+        breakdowns
+          .flatMap((b) => (b.aligned ? b.segments : []))
+          .flatMap((s) => (s.kind === "hanja" ? [[s.char, pageColors.get(s.char)!] as const] : [])),
+      );
       return {
         entry,
         breakdowns,

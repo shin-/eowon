@@ -4,9 +4,9 @@ import { assignColors, headwordColors, PALETTE } from "./colors";
 
 const b = (w: string, o: string) => alignOrigins(w, o);
 
-test("palette has six distinct colors", () => {
-  expect(PALETTE).toHaveLength(6);
-  expect(new Set(PALETTE).size).toBe(6);
+test("palette has ten distinct colors", () => {
+  expect(PALETTE).toHaveLength(10);
+  expect(new Set(PALETTE).size).toBe(10);
 });
 
 test("first-appearance order, shared char keeps one color across spellings", () => {
@@ -18,10 +18,16 @@ test("six distinct characters use colors 0..5", () => {
   expect(assignColors(b("여자 고등학교", "女子高等學校")).get("校")).toBe(5);
 });
 
-test("seventh distinct character wraps to color 0", () => {
-  // 學 校 生 活 女 子 -> 0..5; 大 is the 7th distinct char -> 0
-  const c = assignColors([...b("학교생활", "學校生活"), ...b("여자대학", "女子大學")]);
-  expect(c.get("大")).toBe(0);
+test("eleventh distinct character wraps to color 0", () => {
+  // 學 校 生 活 女 子 高 等 -> 0..7; 大 8, 門 9; 國 is the 11th distinct char -> 0
+  const c = assignColors([...b("학교생활", "學校生活"), ...b("여자 고등", "女子高等"), ...b("대문국", "大門國")]);
+  expect([c.get("門"), c.get("國")]).toEqual([9, 0]);
+});
+
+test("assignColors continues from an existing page map, keeping earlier colors", () => {
+  const page = assignColors(b("인도", "印度"));
+  const c = assignColors(b("인도", "引渡"), page);
+  expect(Object.fromEntries(c)).toEqual({ 印: 0, 度: 1, 引: 2, 渡: 3 });
 });
 
 test("no origin -> no colors", () => expect(assignColors(b("하늘", "")).size).toBe(0));

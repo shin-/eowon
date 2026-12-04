@@ -116,6 +116,20 @@ test("cards carry character colors and headword colors computed on the server", 
   expect(r.status === "ok" && r.cards[0].headwordColors).toEqual([0, null]);
 });
 
+test("colors are assigned across the whole page: each distinct Hanja gets its own color", async () => {
+  const r = await getWordResults(
+    fake({ word: [e("1", "인도", "印度"), e("2", "인도", "人道"), e("3", "인도", "引導"), e("4", "인도", "引渡")] }),
+    "인도",
+  );
+  expect(r.status === "ok" && r.cards.map((c) => c.colors)).toEqual([
+    { 印: 0, 度: 1 },
+    { 人: 2, 道: 3 },
+    { 引: 4, 導: 5 },
+    { 引: 4, 渡: 6 },
+  ]);
+  expect(r.status === "ok" && r.cards[3].headwordColors).toEqual([4, 6]);
+});
+
 test("entries with the same headword and Hanja collapse to the first (남성적 noun + determiner)", async () => {
   const r = await getWordResults(
     fake({ word: [e("37107", "남성적", "男性的"), e("37105", "남성적", "男性的"), e("1", "남성", "男聲")] }),

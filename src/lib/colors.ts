@@ -4,9 +4,11 @@ import { PALETTE } from "./palette";
 
 export { PALETTE };
 
-/** Palette index per Hanja, by first appearance across a card's aligned spellings. */
-export function assignColors(breakdowns: Breakdown[]): Map<string, number> {
-  const colors = new Map<string, number>();
+/**
+ * Palette index per Hanja, by first appearance across the aligned spellings. Pass the page's map to keep
+ * assigning from where earlier cards left off (it is extended in place and returned).
+ */
+export function assignColors(breakdowns: Breakdown[], colors = new Map<string, number>()): Map<string, number> {
   for (const b of breakdowns) {
     if (!b.aligned) continue;
     for (const s of b.segments) {
