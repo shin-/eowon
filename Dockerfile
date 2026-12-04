@@ -17,12 +17,12 @@ RUN npm run build
 FROM base AS run
 WORKDIR /app
 ENV NODE_ENV=production \
-    PORT=3000 \
+    PORT=8441 \
     HOSTNAME=0.0.0.0
 # Standalone output contains the server and only the node_modules it needs.
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 USER node
-EXPOSE 3000
+EXPOSE 8441
 # KRDICT_API_KEY must be supplied at runtime: docker run -e KRDICT_API_KEY=...
 CMD ["node", "server.js"]
