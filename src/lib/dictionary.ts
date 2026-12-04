@@ -1,33 +1,18 @@
 import "server-only";
-import { cacheLife } from "next/cache";
+import { createCachedDictionary } from "./krdict/cached";
 import { createKrdictDictionary } from "./krdict/client";
-import type { DictEntry, Dictionary, RelatedPage } from "./krdict/types";
+import type { Dictionary } from "./krdict/types";
 
-let raw: Dictionary | undefined;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-function rawDictionary(): Dictionary {
-  if (!raw) {
+let dictionary: Dictionary | undefined;
+
+/** The app's dictionary: krdict with successful responses cached in memory for a day. */
+export function getDictionary(): Dictionary {
+  if (!dictionary) {
     const key = process.env.KRDICT_API_KEY;
     if (!key) throw new Error("KRDICT_API_KEY is not set. Add it to .env.local or the container environment.");
-    raw = createKrdictDictionary(key);
+    dictionary = createCachedDictionary(createKrdictDictionary(key), { ttlMs: DAY_MS, maxEntries: 2000 });
   }
-  return raw;
-}
-
-// Dictionary data rarely changes, so successful responses are cached for about a day.
-// Errors are thrown and therefore not cached.
-async function lookupWordCached(word: string): Promise<DictEntry[]> {
-  "use cache";
-  cacheLife("days");
-  return rawDictionary().lookupWord(word);
-}
-
-async function wordsWithHanjaCached(hanja: string, sound: string, page: number): Promise<RelatedPage> {
-  "use cache";
-  cacheLife("days");
-  return rawDictionary().wordsWithHanja(hanja, sound, page);
-}
-
-export function getDictionary(): Dictionary {
-  return { lookupWord: lookupWordCached, wordsWithHanja: wordsWithHanjaCached };
+  return dictionary;
 }
