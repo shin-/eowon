@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { alignWord, matchesReading, type Breakdown } from "./align";
+import { alignWord, hanjaAtWordPositions, matchesReading, type Breakdown } from "./align";
 
 const chars = (b: Breakdown) =>
   b.aligned ? b.segments.map((s) => (s.kind === "hanja" ? `${s.char}${s.syllable}` : `[${s.text}]`)) : null;
@@ -52,4 +52,10 @@ test("matchesReading: initial-sound rule variants", () => {
   expect(matchesReading("학", "학")).toBe(true);
   expect(matchesReading("나", "다")).toBe(false);
   expect(matchesReading("어", "너")).toBe(false); // ㄴ→ㅇ only before i/y vowels
+});
+
+test("hanjaAtWordPositions maps syllables to hanja and skips spaces/native", () => {
+  expect(hanjaAtWordPositions("여자 대학", alignWord("여자 대학", "女子大學"))).toEqual(["女", "子", null, "大", "學"]);
+  expect(hanjaAtWordPositions("공부하다", alignWord("공부하다", "工夫하다"))).toEqual(["工", "夫", null, null]);
+  expect(hanjaAtWordPositions("발전", alignWord("발전", "發展的"))).toEqual([null, null]);
 });

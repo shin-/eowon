@@ -102,3 +102,23 @@ export function alignOrigins(word: string, origin: string | null): Breakdown[] {
     .filter((part) => HAN.test(part))
     .map((part) => alignWord(word, part));
 }
+
+/**
+ * For each code point of `word`, the Hanja it is paired with in `b`, or null
+ * (native text, whitespace, or any position when `b` is unaligned).
+ */
+export function hanjaAtWordPositions(word: string, b: Breakdown): (string | null)[] {
+  const chars = Array.from(word);
+  const result: (string | null)[] = chars.map(() => null);
+  if (!b.aligned) return result;
+  let j = 0;
+  const next = () => {
+    while (j < chars.length && /\s/.test(chars[j])) j++;
+    return j++;
+  };
+  for (const s of b.segments) {
+    if (s.kind === "hanja") result[next()] = s.char;
+    else for (let k = Array.from(s.text).length; k > 0; k--) next();
+  }
+  return result;
+}
