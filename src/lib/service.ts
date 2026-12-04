@@ -1,5 +1,5 @@
-import { alignOrigins, type Breakdown } from "./breakdown/align";
-import { KrdictError, type DictEntry, type Dictionary, type RelatedPage } from "./krdict/types";
+import { alignOrigins, hanjaAtWordPositions, type Breakdown } from "./breakdown/align";
+import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
 
 /** breakdowns: one per alternative origin spelling; empty = no Hanja origin. */
 export type WordCard = { entry: DictEntry; breakdowns: Breakdown[] };
@@ -7,6 +7,25 @@ export type WordResult =
   | { status: "ok"; cards: WordCard[] }
   | { status: "not-found" }
   | { status: "error"; message: string };
+
+/** Code-point indexes of the clicked Hanja in a related row (origin) and of its paired syllable (word). */
+export type Highlight = { word: number[]; origin: number[] };
+export type RelatedRow = DictEntry & { highlight: Highlight };
+export type RelatedResult = { entries: RelatedRow[]; hasMore: boolean };
+
+export function highlightFor(entry: DictEntry, hanja: string): Highlight {
+  const origin: number[] = [];
+  Array.from(entry.origin ?? "").forEach((c, i) => {
+    if (c === hanja) origin.push(i);
+  });
+  const word = new Set<number>();
+  for (const b of alignOrigins(entry.word, entry.origin)) {
+    hanjaAtWordPositions(entry.word, b).forEach((c, i) => {
+      if (c === hanja) word.add(i);
+    });
+  }
+  return { word: [...word].sort((a, b) => a - b), origin };
+}
 
 export function errorMessage(err: unknown): string {
   const code = err instanceof KrdictError ? err.code : "";
@@ -36,10 +55,12 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
 export async function getRelated(
   dict: Dictionary,
   p: { hanja: string; sound: string; page: number; excludeId?: string },
-): Promise<RelatedPage> {
+): Promise<RelatedResult> {
   const page = await dict.wordsWithHanja(p.hanja, p.sound, p.page);
   return {
-    entries: page.entries.filter((e) => e.origin?.includes(p.hanja) && e.id !== p.excludeId),
+    entries: page.entries
+      .filter((e) => e.origin?.includes(p.hanja) && e.id !== p.excludeId)
+      .map((e) => ({ ...e, highlight: highlightFor(e, p.hanja) })),
     hasMore: page.hasMore,
   };
 }

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { getRelated, getWordResults } from "./service";
+import { getRelated, getWordResults, highlightFor } from "./service";
 import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
 
 const e = (id: string, word: string, origin: string | null): DictEntry => ({
@@ -88,4 +88,24 @@ test("krdict errors on word lookup are logged on the server", async () => {
   await getWordResults(fake({ throws: new KrdictError("parse", "Malformed krdict response") }), "학교");
   expect(spy).toHaveBeenCalledWith(expect.stringContaining("word lookup failed"), expect.objectContaining({ code: "parse" }));
   spy.mockRestore();
+});
+
+const hl = (word: string, origin: string, hanja = "發") => highlightFor(e("x", word, origin), hanja);
+
+test("highlight: simple", () => expect(hl("발달", "發達")).toEqual({ word: [0], origin: [0] }));
+
+test("highlight: hybrid", () => expect(hl("개발하다", "開發하다")).toEqual({ word: [1], origin: [1] }));
+
+test("highlight: character twice", () =>
+  expect(hl("노발대발하다", "怒發大發하다")).toEqual({ word: [1, 3], origin: [1, 3] }));
+
+test("highlight: unaligned row colors only the hanja", () =>
+  expect(hl("발전", "發展的")).toEqual({ word: [], origin: [0] }));
+
+test("highlight: slash alternatives, only aligned spellings with the char count", () =>
+  expect(hl("어원", "語源/語原", "原")).toEqual({ word: [1], origin: [4] }));
+
+test("getRelated rows carry highlights", async () => {
+  const page = await getRelated(fake({ related: [e("12", "발달", "發達")] }), { hanja: "發", sound: "발", page: 1 });
+  expect(page.entries[0].highlight).toEqual({ word: [0], origin: [0] });
 });
