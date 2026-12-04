@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import type { DictEntry, RelatedPage } from "@/lib/krdict/types";
+import type { RelatedResult, RelatedRow } from "@/lib/service";
+import { PALETTE } from "@/lib/palette";
+import { Colored } from "./Colored";
 
-type State = { entries: DictEntry[]; page: number; hasMore: boolean; loading: boolean; error: string | null };
-type Props = { hanja: string; sound: string; excludeId: string };
+type State = { entries: RelatedRow[]; page: number; hasMore: boolean; loading: boolean; error: string | null };
+type Props = { hanja: string; sound: string; excludeId: string; color?: number };
 
 const FAILED = "Couldn't load related words.";
 
-async function fetchRelated({ hanja, sound, excludeId }: Props, page: number): Promise<RelatedPage> {
+async function fetchRelated({ hanja, sound, excludeId }: Props, page: number): Promise<RelatedResult> {
   const params = new URLSearchParams({ hanja, sound, page: String(page), exclude: excludeId });
   let res: Response;
-  let body: (RelatedPage & { error?: string }) | null = null;
+  let body: (RelatedResult & { error?: string }) | null = null;
   try {
     res = await fetch(`/api/related?${params}`);
     body = await res.json();
@@ -23,7 +25,7 @@ async function fetchRelated({ hanja, sound, excludeId }: Props, page: number): P
   return body;
 }
 
-export function RelatedPanel({ hanja, sound, excludeId }: Props) {
+export function RelatedPanel({ hanja, sound, excludeId, color }: Props) {
   const [state, setState] = useState<State>({ entries: [], page: 0, hasMore: false, loading: true, error: null });
 
   const fetchPage = useCallback(
@@ -55,15 +57,19 @@ export function RelatedPanel({ hanja, sound, excludeId }: Props) {
   return (
     <section className="mt-4 rounded-lg border border-stone-200 bg-stone-100/60 p-4 dark:border-stone-800 dark:bg-stone-900/60">
       <h3 className="mb-2 font-medium">
-        Words with <span className="font-hanja text-xl">{hanja}</span>
+        Words with <span className={`font-hanja text-xl ${color === undefined ? "" : PALETTE[color]}`}>{hanja}</span>
       </h3>
       {state.entries.length > 0 && (
         <ul className="divide-y divide-stone-200 dark:divide-stone-800">
           {state.entries.map((e) => (
             <li key={e.id}>
               <Link href={`/?q=${encodeURIComponent(e.word)}`} className="flex flex-wrap items-baseline gap-x-3 py-1.5 hover:underline">
-                <span className="text-lg">{e.word}</span>
-                <span className="font-hanja text-stone-600 dark:text-stone-400">{e.origin}</span>
+                <span className="text-lg">
+                  <Colored text={e.word} positions={e.highlight.word} colorIndex={color} />
+                </span>
+                <span className="font-hanja text-stone-600 dark:text-stone-400">
+                  <Colored text={e.origin ?? ""} positions={e.highlight.origin} colorIndex={color} />
+                </span>
                 {e.glosses[0] && <span className="text-sm text-stone-600 dark:text-stone-400">— {e.glosses[0]}</span>}
               </Link>
             </li>

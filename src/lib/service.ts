@@ -1,8 +1,17 @@
 import { alignOrigins, hanjaAtWordPositions, type Breakdown } from "./breakdown/align";
+import { assignColors, headwordColors } from "./colors";
 import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
 
-/** breakdowns: one per alternative origin spelling; empty = no Hanja origin. */
-export type WordCard = { entry: DictEntry; breakdowns: Breakdown[] };
+/**
+ * breakdowns: one per alternative origin spelling; empty = no Hanja origin.
+ * colors: palette index per Hanja; headwordColors: palette index per code point of the word.
+ */
+export type WordCard = {
+  entry: DictEntry;
+  breakdowns: Breakdown[];
+  colors: Record<string, number>;
+  headwordColors: (number | null)[];
+};
 export type WordResult =
   | { status: "ok"; cards: WordCard[] }
   | { status: "not-found" }
@@ -45,10 +54,16 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
   if (entries.length === 0) return { status: "not-found" };
   return {
     status: "ok",
-    cards: entries.map((entry) => ({
-      entry,
-      breakdowns: alignOrigins(entry.word, entry.origin),
-    })),
+    cards: entries.map((entry) => {
+      const breakdowns = alignOrigins(entry.word, entry.origin);
+      const colors = assignColors(breakdowns);
+      return {
+        entry,
+        breakdowns,
+        colors: Object.fromEntries(colors),
+        headwordColors: headwordColors(entry.word, breakdowns, colors),
+      };
+    }),
   };
 }
 

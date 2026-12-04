@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Palette of six colors, each with a light shade (Tailwind 600) and a dark shade (Tailwind 400): orange, sky, emerald, violet, rose, amber. The full class strings must appear literally in source so Tailwind picks them up.
+- Palette of six colors, each with a light shade (Tailwind 600) and a dark shade (Tailwind 400): orange, sky, emerald, violet, rose, lime. The full class strings must appear literally in source so Tailwind picks them up.
 - Colors are assigned per card, by character identity, in order of first appearance across all of that card's aligned spellings. The seventh distinct character wraps back to the first color.
 - Native segments, unaligned breakdowns and glosses stay uncolored.
 - A headword syllable is colored only when every aligned spelling pairs it with the same character.

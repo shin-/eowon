@@ -109,3 +109,9 @@ test("getRelated rows carry highlights", async () => {
   const page = await getRelated(fake({ related: [e("12", "발달", "發達")] }), { hanja: "發", sound: "발", page: 1 });
   expect(page.entries[0].highlight).toEqual({ word: [0], origin: [0] });
 });
+
+test("cards carry character colors and headword colors computed on the server", async () => {
+  const r = await getWordResults(fake({ word: [e("67049", "어원", "語源/語原")] }), "어원");
+  expect(r.status === "ok" && r.cards[0].colors).toEqual({ 語: 0, 源: 1, 原: 2 });
+  expect(r.status === "ok" && r.cards[0].headwordColors).toEqual([0, null]);
+});

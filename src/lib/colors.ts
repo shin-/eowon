@@ -1,14 +1,8 @@
 import { hanjaAtWordPositions, type Breakdown } from "./breakdown/align";
 
-/** Character colors: Tailwind 600 shades in light mode, 400 in dark mode. Listed literally so Tailwind generates them. */
-export const PALETTE = [
-  "text-orange-600 dark:text-orange-400",
-  "text-sky-600 dark:text-sky-400",
-  "text-emerald-600 dark:text-emerald-400",
-  "text-violet-600 dark:text-violet-400",
-  "text-rose-600 dark:text-rose-400",
-  "text-amber-600 dark:text-amber-400",
-] as const;
+import { PALETTE } from "./palette";
+
+export { PALETTE };
 
 /** Palette index per Hanja, by first appearance across a card's aligned spellings. */
 export function assignColors(breakdowns: Breakdown[]): Map<string, number> {
