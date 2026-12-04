@@ -1,0 +1,72 @@
+import { expect, test } from "vitest";
+import { getRelated, getWordResults } from "./service";
+import { KrdictError, type DictEntry, type Dictionary } from "./krdict/types";
+
+const e = (id: string, word: string, origin: string | null): DictEntry => ({
+  id, word, supNo: 0, origin, pos: "명사", glosses: ["gloss"],
+});
+const fake = (o: { word?: DictEntry[]; related?: DictEntry[]; hasMore?: boolean; throws?: Error }): Dictionary => ({
+  async lookupWord() {
+    if (o.throws) throw o.throws;
+    return o.word ?? [];
+  },
+  async wordsWithHanja() {
+    if (o.throws) throw o.throws;
+    return { entries: o.related ?? [], hasMore: o.hasMore ?? false };
+  },
+});
+
+test("homographs become separate cards, in dictionary order", async () => {
+  const r = await getWordResults(fake({ word: [e("1", "수도", "首都"), e("2", "수도", "水道")] }), "수도");
+  expect(r.status === "ok" && r.cards.map((c) => c.entry.origin)).toEqual(["首都", "水道"]);
+});
+
+test("cards carry an aligned breakdown", async () => {
+  const r = await getWordResults(fake({ word: [e("1", "발전", "發展")] }), "발전");
+  expect(r.status === "ok" && r.cards[0].breakdown?.aligned).toBe(true);
+});
+
+test("native word -> card with null breakdown", async () => {
+  const r = await getWordResults(fake({ word: [e("3", "하늘", null)] }), "하늘");
+  expect(r.status === "ok" && r.cards[0].breakdown).toBeNull();
+});
+
+test("loanword-style origin without Hanja -> null breakdown", async () => {
+  const r = await getWordResults(fake({ word: [e("4", "버스", "bus")] }), "버스");
+  expect(r.status === "ok" && r.cards[0].breakdown).toBeNull();
+});
+
+test("nothing found (e.g. English input)", async () => {
+  expect(await getWordResults(fake({ word: [] }), "hello")).toEqual({ status: "not-found" });
+});
+
+test("krdict limit -> friendly error", async () => {
+  const r = await getWordResults(fake({ throws: new KrdictError("010") }), "학교");
+  expect(r).toEqual({ status: "error", message: "Daily dictionary limit reached — try again tomorrow." });
+});
+
+test("bad key -> friendly error", async () => {
+  const r = await getWordResults(fake({ throws: new KrdictError("020") }), "학교");
+  expect(r).toEqual({ status: "error", message: "Dictionary API key is invalid or disabled." });
+});
+
+test("network or unknown error -> generic message", async () => {
+  expect(await getWordResults(fake({ throws: new KrdictError("network") }), "학교")).toEqual({
+    status: "error",
+    message: "Couldn't reach the dictionary. Try again.",
+  });
+  expect(await getWordResults(fake({ throws: new Error("boom") }), "학교")).toMatchObject({ status: "error" });
+});
+
+test("related: filters to entries containing the hanja and excludes by id, not spelling", async () => {
+  const page = await getRelated(
+    fake({ related: [e("10", "발전", "發展"), e("11", "발전", "發電"), e("12", "발달", "發達"), e("13", "발", "足")] }),
+    { hanja: "發", sound: "발", page: 1, excludeId: "10" },
+  );
+  expect(page.entries.map((x) => x.id)).toEqual(["11", "12"]);
+});
+
+test("related: hasMore passes through", async () => {
+  const page = await getRelated(fake({ related: [], hasMore: true }), { hanja: "發", sound: "발", page: 1 });
+  expect(page.hasMore).toBe(true);
+});
