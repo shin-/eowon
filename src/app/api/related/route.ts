@@ -1,4 +1,7 @@
+import { after } from "next/server";
 import { getDictionary } from "@/lib/dictionary";
+import { errorKind } from "@/lib/metrics/events";
+import { getTelemetry } from "@/lib/metrics/recorder";
 import { errorMessage, getRelated } from "@/lib/service";
 
 export async function GET(request: Request) {
@@ -16,6 +19,7 @@ export async function GET(request: Request) {
     return Response.json(result);
   } catch (err) {
     console.error("related lookup failed", err);
+    after(() => getTelemetry()?.record({ type: "error", kind: errorKind(err) }));
     return Response.json({ error: errorMessage(err) }, { status: 502 });
   }
 }

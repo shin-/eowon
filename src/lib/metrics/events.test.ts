@@ -9,6 +9,7 @@ test("errorKind maps krdict codes and unknown errors", () => {
   expect(errorKind(new KrdictError("021"))).toBe("key");
   expect(errorKind(new KrdictError("network"))).toBe("network");
   expect(errorKind(new KrdictError("parse"))).toBe("parse");
+  expect(errorKind(new KrdictError("config"))).toBe("config");
   expect(errorKind(new KrdictError("999"))).toBe("other");
   expect(errorKind(new Error("boom"))).toBe("other");
   expect(errorKind("weird")).toBe("other");

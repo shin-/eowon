@@ -62,3 +62,19 @@ test("oldest entry is evicted past maxEntries", async () => {
   await c.lookupWord("a");
   expect(calls.lookup).toBe(4);
 });
+
+test("onLookup reports hits and misses per kind, including expired entries and failed loads", async () => {
+  let t = 0;
+  const seen: string[] = [];
+  const onLookup = (kind: string, hit: boolean) => seen.push(`${kind}:${hit ? "hit" : "miss"}`);
+  const c = createCachedDictionary(counting().dict, { ttlMs: 1000, maxEntries: 10, now: () => t, onLookup });
+  await c.lookupWord("a");
+  await c.lookupWord("a");
+  t = 2000;
+  await c.lookupWord("a");
+  await c.wordsWithHanja("發", "발", 1);
+  await c.wordsWithHanja("發", "발", 1);
+  const failing = createCachedDictionary(counting(true).dict, { ttlMs: 1000, maxEntries: 10, now: () => 0, onLookup });
+  await expect(failing.lookupWord("b")).rejects.toThrow();
+  expect(seen).toEqual(["word:miss", "word:hit", "word:miss", "related:miss", "related:hit", "word:miss"]);
+});

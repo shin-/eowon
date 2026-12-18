@@ -19,7 +19,7 @@ export function errorKind(err: unknown): ErrorKind {
   if (!(err instanceof KrdictError)) return "other";
   if (err.code === "010") return "limit";
   if (err.code === "020" || err.code === "021") return "key";
-  if (err.code === "network" || err.code === "parse") return err.code;
+  if (err.code === "network" || err.code === "parse" || err.code === "config") return err.code;
   return "other";
 }
 

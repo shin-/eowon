@@ -1,5 +1,8 @@
+import { after } from "next/server";
 import { Suspense } from "react";
 import { getDictionary } from "@/lib/dictionary";
+import { searchEvents } from "@/lib/metrics/events";
+import { getTelemetry } from "@/lib/metrics/recorder";
 import { normalizeQuery } from "@/lib/query";
 import { getWordResults } from "@/lib/service";
 import { RecentSearches } from "./components/RecentSearches";
@@ -22,29 +25,34 @@ export default function Page({ searchParams }: PageProps<"/">) {
 }
 
 async function Results({ searchParams }: { searchParams: PageProps<"/">["searchParams"] }) {
-  const q = normalizeQuery((await searchParams).q);
+  const params = await searchParams;
+  const q = normalizeQuery(params.q);
+  const src = typeof params.src === "string" ? params.src : undefined;
   return (
     <>
       <SearchBox key={`search:${q}`} initial={q} />
       <RecentSearches />
       {q && (
         <Suspense key={`lookup:${q}`} fallback={<p className="text-stone-500">Looking up {q}…</p>}>
-          <Lookup q={q} />
+          <Lookup q={q} src={src} />
         </Suspense>
       )}
     </>
   );
 }
 
-async function Lookup({ q }: { q: string }) {
+async function Lookup({ q, src }: { q: string; src: string | undefined }) {
   let dictionary;
   try {
     dictionary = getDictionary();
   } catch (err) {
     console.error(err);
+    after(() => getTelemetry()?.record({ type: "error", kind: "config" }));
     return <p className="rounded-lg bg-red-50 p-4 text-red-800 dark:bg-red-950/40 dark:text-red-300">Dictionary API key is not configured.</p>;
   }
   const result = await getWordResults(dictionary, q);
+  // Counted after the response is sent, so metrics never slow a search.
+  after(() => searchEvents(result, q, src).forEach((e) => getTelemetry()?.record(e)));
   if (result.status === "error") {
     return <p className="rounded-lg bg-red-50 p-4 text-red-800 dark:bg-red-950/40 dark:text-red-300">{result.message}</p>;
   }
