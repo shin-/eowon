@@ -42,9 +42,40 @@ npx tsx scripts/build-hanja.mts
 
 ```sh
 docker build -t eowon .
-docker run -d --name eowon -p 3000:3000 -e KRDICT_API_KEY=your-key eowon
+docker run -d --name eowon -p 8441:8441 -e KRDICT_API_KEY=your-key eowon
 ```
 
 The key is passed at run time and is not baked into the image.
 
 **This app is meant for a home network.** It has no login. If you expose it to the internet, anyone who finds it can use up your krdict daily quota (50,000 calls) through it, even though they can't see the key. Put it behind a password at your reverse proxy (for example basic auth in Caddy, nginx or Traefik).
+
+## Usage metrics
+
+Eowon can count usage in a companion Redis: the most searched words, words krdict had no entry for, errors by kind, and dictionary cache hits and misses. It stores only daily counts per word and per kind. No IPs, cookies or visitor identifiers. The numbers are on `/metrics`, with day, week and month views and history navigation. Days follow the server's time zone.
+
+| Variable | Effect |
+| --- | --- |
+| `REDIS_URL` | Redis connection string, e.g. `redis://redis:6379`. Unset: metrics are off (one warning in the logs) and the app works as before. |
+| `METRICS_PASSWORD` | Password for `/metrics` (the browser's login prompt; any username). Unset: `/metrics` is a 404. |
+
+Searches are never slowed or broken by metrics: counts are written after the response, and if Redis is down they are dropped and logged at most once a minute. Opening a word from the metrics page doesn't count as a search.
+
+**Turn on Redis persistence.** By default Redis keeps data only in memory, so a restart loses the history. For example, with Docker Compose:
+
+```yaml
+services:
+  eowon:
+    image: eowon
+    environment:
+      KRDICT_API_KEY: your-key
+      REDIS_URL: redis://redis:6379
+      METRICS_PASSWORD: choose-a-password
+    ports: ["8441:8441"]
+    depends_on: [redis]
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["redis-data:/data"]
+volumes:
+  redis-data: {}
+```

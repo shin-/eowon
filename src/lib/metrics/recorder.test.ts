@@ -6,6 +6,7 @@ import type { RedisLike } from "./store";
 vi.mock("server-only", () => ({}));
 
 afterEach(() => {
+  delete (globalThis as Record<symbol, unknown>)[Symbol.for("eowon.telemetry")];
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
   vi.resetModules();
@@ -66,5 +67,14 @@ test("getTelemetry without REDIS_URL is null and warns once", async () => {
   const { getTelemetry } = await import("./recorder");
   expect(getTelemetry()).toBeNull();
   expect(getTelemetry()).toBeNull();
+  expect(warn).toHaveBeenCalledTimes(1);
+});
+
+test("getTelemetry is one instance per process, even across separate module copies (instrumentation vs page bundles)", async () => {
+  vi.stubEnv("REDIS_URL", "");
+  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+  (await import("./recorder")).getTelemetry();
+  vi.resetModules();
+  (await import("./recorder")).getTelemetry();
   expect(warn).toHaveBeenCalledTimes(1);
 });

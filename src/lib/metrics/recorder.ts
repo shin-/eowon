@@ -50,20 +50,23 @@ export function createTelemetry(client: RedisLike, opts: Options = {}): Telemetr
   };
 }
 
-let telemetry: Telemetry | null | undefined;
+// Kept on globalThis: Next bundles instrumentation and routes separately, each with its own copy of this
+// module, and they must share one Redis client (the one connected at startup).
+const KEY = Symbol.for("eowon.telemetry");
+const store = globalThis as typeof globalThis & { [KEY]?: Telemetry | null };
 
 /** The app's telemetry, or null when REDIS_URL is unset (warned once). */
 export function getTelemetry(): Telemetry | null {
-  if (telemetry !== undefined) return telemetry;
+  if (store[KEY] !== undefined) return store[KEY];
   const url = process.env.REDIS_URL;
   if (!url) {
     console.warn("REDIS_URL is not set: usage metrics are disabled.");
-    return (telemetry = null);
+    return (store[KEY] = null);
   }
   // No offline queue: while Redis is unreachable, commands fail at once instead of piling up in memory.
   const client = createClient({ url, disableOfflineQueue: true, socket: { connectTimeout: 3000 } });
   const warn = throttled((m, e) => console.error(m, e), () => performance.now());
   client.on("error", (err) => warn("redis connection error", err)); // without a listener node-redis crashes the process
   client.connect().catch((err) => warn("redis connect failed", err));
-  return (telemetry = createTelemetry(client));
+  return (store[KEY] = createTelemetry(client));
 }

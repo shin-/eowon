@@ -1,4 +1,4 @@
-import { after } from "next/server";
+import { after, connection } from "next/server";
 import { Suspense } from "react";
 import { getDictionary } from "@/lib/dictionary";
 import { searchEvents } from "@/lib/metrics/events";
@@ -42,6 +42,9 @@ async function Results({ searchParams }: { searchParams: PageProps<"/">["searchP
 }
 
 async function Lookup({ q, src }: { q: string; src: string | undefined }) {
+  // Only a real request looks up and counts: without this, Next's prerender pass (cacheComponents) also runs
+  // this component, calling krdict and recording the search a second time.
+  await connection();
   let dictionary;
   try {
     dictionary = getDictionary();
