@@ -78,3 +78,12 @@ test("onLookup reports hits and misses per kind, including expired entries and f
   await expect(failing.lookupWord("b")).rejects.toThrow();
   expect(seen).toEqual(["word:miss", "word:hit", "word:miss", "related:miss", "related:hit", "word:miss"]);
 });
+
+test("a throwing onLookup observer never breaks a lookup", async () => {
+  const onLookup = () => {
+    throw new Error("observer broke");
+  };
+  const c = createCachedDictionary(counting().dict, { ttlMs: 1000, maxEntries: 10, now: () => 0, onLookup });
+  await expect(c.lookupWord("a")).resolves.toHaveLength(1);
+  await expect(c.lookupWord("a")).resolves.toHaveLength(1);
+});

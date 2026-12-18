@@ -16,13 +16,22 @@ export function createCachedDictionary(
 ): Dictionary {
   const store = new Map<string, { at: number; value: unknown }>();
 
+  // An observer (metrics) must never break a lookup.
+  function observe(kind: LookupKind, hit: boolean) {
+    try {
+      onLookup?.(kind, hit);
+    } catch (err) {
+      console.error("cache observer failed", err);
+    }
+  }
+
   async function cached<T>(kind: LookupKind, key: string, load: () => Promise<T>): Promise<T> {
     const hit = store.get(key);
     if (hit && now() - hit.at <= ttlMs) {
-      onLookup?.(kind, true);
+      observe(kind, true);
       return hit.value as T;
     }
-    onLookup?.(kind, false);
+    observe(kind, false);
     store.delete(key);
     const value = await load();
     store.set(key, { at: now(), value });

@@ -64,7 +64,14 @@ export function getTelemetry(): Telemetry | null {
     return (store[KEY] = null);
   }
   // No offline queue: while Redis is unreachable, commands fail at once instead of piling up in memory.
-  const client = createClient({ url, disableOfflineQueue: true, socket: { connectTimeout: 3000 } });
+  let client;
+  try {
+    client = createClient({ url, disableOfflineQueue: true, socket: { connectTimeout: 3000 } });
+  } catch (err) {
+    // A malformed URL must not break startup or searches: run without metrics instead.
+    console.error("REDIS_URL is invalid: usage metrics are disabled.", err);
+    return (store[KEY] = null);
+  }
   const warn = throttled((m, e) => console.error(m, e), () => performance.now());
   client.on("error", (err) => warn("redis connection error", err)); // without a listener node-redis crashes the process
   client.connect().catch((err) => warn("redis connect failed", err));

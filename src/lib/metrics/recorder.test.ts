@@ -78,3 +78,12 @@ test("getTelemetry is one instance per process, even across separate module copi
   (await import("./recorder")).getTelemetry();
   expect(warn).toHaveBeenCalledTimes(1);
 });
+
+test("a malformed REDIS_URL disables metrics instead of throwing", async () => {
+  vi.stubEnv("REDIS_URL", "localhost:6379");
+  const err = vi.spyOn(console, "error").mockImplementation(() => {});
+  const { getTelemetry } = await import("./recorder");
+  expect(() => getTelemetry()).not.toThrow();
+  expect(getTelemetry()).toBeNull();
+  expect(err).toHaveBeenCalledTimes(1);
+});
