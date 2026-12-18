@@ -16,7 +16,7 @@ export type WordCard = {
 export type WordResult =
   | { status: "ok"; cards: WordCard[] }
   | { status: "not-found" }
-  | { status: "error"; message: string };
+  | { status: "error"; message: string; error: unknown };
 
 /** Code-point indexes of the clicked Hanja in a related row (origin) and of its paired syllable (word). */
 export type Highlight = { word: number[]; origin: number[] };
@@ -50,7 +50,7 @@ export async function getWordResults(dict: Dictionary, q: string): Promise<WordR
     entries = await dict.lookupWord(q);
   } catch (err) {
     console.error(`word lookup failed (q=${q})`, err);
-    return { status: "error", message: errorMessage(err) };
+    return { status: "error", message: errorMessage(err), error: err };
   }
   if (entries.length === 0) return { status: "not-found" };
   entries = dedupeEntries(entries);

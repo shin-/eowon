@@ -52,18 +52,19 @@ test("nothing found (e.g. English input)", async () => {
   expect(await getWordResults(fake({ word: [] }), "hello")).toEqual({ status: "not-found" });
 });
 
-test("krdict limit -> friendly error", async () => {
-  const r = await getWordResults(fake({ throws: new KrdictError("010") }), "학교");
-  expect(r).toEqual({ status: "error", message: "Daily dictionary limit reached — try again tomorrow." });
+test("krdict limit -> friendly error, carrying the original error", async () => {
+  const err = new KrdictError("010");
+  const r = await getWordResults(fake({ throws: err }), "학교");
+  expect(r).toEqual({ status: "error", message: "Daily dictionary limit reached — try again tomorrow.", error: err });
 });
 
 test("bad key -> friendly error", async () => {
   const r = await getWordResults(fake({ throws: new KrdictError("020") }), "학교");
-  expect(r).toEqual({ status: "error", message: "Dictionary API key is invalid or disabled." });
+  expect(r).toMatchObject({ status: "error", message: "Dictionary API key is invalid or disabled." });
 });
 
 test("network or unknown error -> generic message", async () => {
-  expect(await getWordResults(fake({ throws: new KrdictError("network") }), "학교")).toEqual({
+  expect(await getWordResults(fake({ throws: new KrdictError("network") }), "학교")).toMatchObject({
     status: "error",
     message: "Couldn't reach the dictionary. Try again.",
   });
