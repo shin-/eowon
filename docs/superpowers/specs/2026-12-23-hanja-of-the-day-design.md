@@ -40,6 +40,10 @@ purpose: linking words through a shared Hanja.
 - An open tab updates when the visitor returns to it on a new day.
 - The space is reserved while loading. A failure shows a short message with
   Retry and leaves search usable.
+- **Layout (owner's choice after seeing both):** from 768px wide, the Hanja sits
+  in a circle with its 10 easiest words in circles around it, clockwise from the
+  top on a wide oval. Each shows the first meaning only; hovering shows the rest.
+  Narrower screens show a plain list with every word, up to 15.
 - **Colors:** the Hanja and its syllable share one color, as in "Words with…".
   Syllables the matcher can't pair stay plain.
 - **Metrics:** clicking a word is a normal search and is counted.
