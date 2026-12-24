@@ -1,6 +1,6 @@
 import "server-only";
 import { createClient } from "redis";
-import { dayKey } from "./dates";
+import { dayKey } from "../day";
 import type { MetricEvent } from "./events";
 import { summarize, type Report } from "./report";
 import { readDays, recordEvent, type RedisLike } from "./store";

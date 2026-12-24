@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { dayKey, parsePeriod } from "./dates";
+import { dayKey } from "../day";
+import { parsePeriod } from "./dates";
 
 const now = new Date(2026, 11, 17, 15, 0); // Thu Dec 17 2026, local
 
