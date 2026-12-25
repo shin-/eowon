@@ -28,7 +28,10 @@ purpose: linking words through a shared Hanja.
 
 - **Order of words:** krdict's `sort=popular` does not track everyday use
   (노발대발하다 above 발표). krdict's learner level does well: 초급, then 중급,
-  then 고급, keeping krdict's order inside a level. Ungraded words are left out.
+  then 고급. Inside a level, words are ordered by how often they appear in
+  the dictionary's example sentences. Ungraded words are left out.
+- **Source (changed 2026-12-24):** krdict's full export, not its API. The API
+  stopped answering twice after about 70 to 80 requests, even one at a time.
 - **Characters:** Unihan `kKoreanEducationHanja` (about 1,800), kept when they
   have a meaning and at least 10 words after merging. Up to 15 words each.
 - **Merging:** 출발 / 출발하다 / 출발되다 become one row, the plain noun when it

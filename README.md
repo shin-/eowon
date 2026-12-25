@@ -4,6 +4,7 @@ A small personal web app for learning Sino-Korean vocabulary. Type a Korean word
 
 - Word data: the 국립국어원 [한국어기초사전 Open API](https://krdict.korean.go.kr/eng/openApi/openApiInfo) (krdict). This is a learners' dictionary of about 50,000 entries, so rarer compounds may be missing.
 - Character meanings: the Unicode [Unihan](https://www.unicode.org/charts/unihan.html) database, bundled as `data/hanja.json`. See `LICENSE-UNICODE.txt`.
+- Hanja of the day: `data/daily.json`, generated from krdict and the Unihan list of characters taught in Korean schools. Its words and translations come from the 국립국어원 한국어기초사전 and, like the original, that file is shared under a [Creative Commons Attribution-ShareAlike](https://krdict.korean.go.kr/eng/kboardPolicy/copyRightTermsInfo) license.
 - Search history is kept in your browser's `localStorage` only.
 
 ## Setup
@@ -37,6 +38,16 @@ npx tsx --env-file=.env.local scripts/record-fixtures.mts
 ```sh
 npx tsx scripts/build-hanja.mts
 ```
+
+## Regenerating the Hanja of the day
+
+`data/daily.json` is generated and committed, so the home page makes no krdict calls. To rebuild it:
+
+```sh
+npx tsx scripts/build-daily.mts
+```
+
+This reads krdict's full dictionary export rather than its API, which stops answering after a few dozen requests in a row. The first run downloads the export (386 MB) from a [GitHub copy](https://github.com/spellcheck-ko/korean-dict-nikl) of the official download, pinned to one version, into `node_modules/.cache/krdict-export`. Words are ordered by krdict's learner level (beginner, intermediate, advanced), then by how often they appear in the dictionary's own example sentences. The page changes at midnight in the visitor's own time zone. Rebuilding the file can change which day shows which character.
 
 ## Self-hosting with Docker
 

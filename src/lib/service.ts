@@ -23,7 +23,7 @@ export type Highlight = { word: number[]; origin: number[] };
 export type RelatedRow = DictEntry & { highlight: Highlight };
 export type RelatedResult = { entries: RelatedRow[]; hasMore: boolean };
 
-export function highlightFor(entry: DictEntry, hanja: string): Highlight {
+export function highlightFor(entry: Pick<DictEntry, "word" | "origin">, hanja: string): Highlight {
   const origin: number[] = [];
   Array.from(entry.origin ?? "").forEach((c, i) => {
     if (c === hanja) origin.push(i);

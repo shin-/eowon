@@ -6,6 +6,7 @@ import { searchEvents } from "@/lib/metrics/events";
 import { getTelemetry } from "@/lib/metrics/recorder";
 import { normalizeQuery } from "@/lib/query";
 import { getWordResults } from "@/lib/service";
+import { DailyHanja } from "./components/DailyHanja";
 import { RecentSearches } from "./components/RecentSearches";
 import { RecordSearch } from "./components/RecordSearch";
 import { SearchBox } from "./components/SearchBox";
@@ -33,6 +34,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/">["searchP
     <>
       <SearchBox key={`search:${q}`} initial={q} />
       <RecentSearches />
+      {!q && <DailyHanja />}
       {q && (
         <Suspense key={`lookup:${q}`} fallback={<p className="text-stone-500">Looking up {q}…</p>}>
           <Lookup q={q} src={src} />
