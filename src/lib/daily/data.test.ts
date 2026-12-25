@@ -25,3 +25,10 @@ test("getDaily marks the character and its syllable in each word", () => {
   expect(e.words.some((w) => w.highlight.word.length > 0)).toBe(true);
   expect(getDaily("nope")).toBeNull();
 });
+
+test("explicit or insulting words are left out, and misleading translations corrected", () => {
+  const words = new Map<string, string>(entries.flatMap((e) => e.words.map((w) => [`${w.word} ${w.origin}`, w.gloss] as const)));
+  for (const w of ["매춘부 賣春婦", "음란물 淫亂物", "남근 男根", "흑인종 黑人種", "축구 畜狗"]) expect(words.has(w), w).toBe(false);
+  expect(words.get("고전 古典")).toBe("classics; old book");
+  expect(words.get("흑인 黑人")).toBe("black person");
+});

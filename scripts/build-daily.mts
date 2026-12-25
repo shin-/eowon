@@ -6,7 +6,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { strFromU8, unzipSync } from "fflate";
-import { countUsage, parseExport, type ExportEntry } from "../src/lib/daily/export";
+import { parseExport, sortByUsage, type ExportEntry } from "../src/lib/daily/export";
 import { cleanMeaning, MIN_WORDS, selectWords, shuffle, type DailyEntry } from "../src/lib/daily/select";
 import { lookupHanja } from "../src/lib/hanja/data";
 
@@ -16,6 +16,14 @@ const FILES = 11;
 const CACHE = join("node_modules", ".cache", "krdict-export");
 const LEVELS = ["초급", "중급", "고급"]; // beginner, intermediate, advanced
 const SEED = 20261223;
+
+/** Explicit or insulting words, left out of a page everyone sees. They can still be searched. */
+const EXCLUDED = new Set([
+  "매춘부 賣春婦", "매춘 賣春", "매음 賣淫", "음란물 淫亂物", "음란 淫亂", "음탕하다 淫蕩하다", "음행 淫行", "남근 男根",
+  "속궁합 속宮合", "성행위 性行爲", "성관계 性關係", "성욕 性慾", "정부 情婦", "흑인종 黑人種", "축구 畜狗",
+]);
+/** Replacements where krdict's first translation is offensive or misleading. */
+const GLOSSES: Record<string, string> = { "고전 古典": "classics; old book", "흑인 黑人": "black person" };
 
 async function download(url: string): Promise<Uint8Array> {
   const res = await fetch(url);
@@ -42,9 +50,13 @@ async function exportedWords(): Promise<ExportEntry[]> {
 }
 
 const [chars, all] = await Promise.all([schoolHanja(), exportedWords()]);
-const usage = countUsage(all);
-const used = (e: ExportEntry) => usage.get(e.word) ?? 0;
-const levels = LEVELS.map((level) => all.filter((e) => e.level === level && e.origin).sort((a, b) => used(b) - used(a)));
+const levels = sortByUsage(all, LEVELS).map((level) =>
+  level.flatMap((e) => {
+    const key = `${e.word} ${e.origin}`;
+    if (EXCLUDED.has(key)) return [];
+    return GLOSSES[key] ? { ...e, glosses: [GLOSSES[key]] } : e;
+  }),
+);
 
 const results: DailyEntry[] = [];
 for (const hanja of chars) {

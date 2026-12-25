@@ -46,7 +46,7 @@ function stems(word: string): string[] {
  * How often each headword appears in the dictionary's example sentences, as a measure of everyday use.
  * Each written word counts toward the longest headword it starts with, so 세상이 is 세상 and particles
  * don't matter. A headword's own examples are left out: every entry has some, however rare the word.
- * Homographs share a count.
+ * Homographs share a count; sortByUsage() decides who gets it.
  */
 export function countUsage(entries: { word: string; examples: string[] }[]): Map<string, number> {
   const headwords = new Map<string, string>();
@@ -66,4 +66,17 @@ export function countUsage(entries: { word: string; examples: string[] }[]): Map
     }
   }
   return usage;
+}
+
+/**
+ * The entries of each level (easiest first), most used first. Homographs share one count, so only the easiest
+ * gets it: 축구 "soccer" must not lift 축구 "idiot" to the top of its list.
+ */
+export function sortByUsage<T extends { word: string; level: string; examples: string[] }>(entries: T[], levels: string[]): T[][] {
+  const usage = countUsage(entries);
+  const rank = (e: T) => (levels.indexOf(e.level) + levels.length + 1) % (levels.length + 1); // ungraded comes last
+  const easiest = new Map<string, number>();
+  for (const e of entries) easiest.set(e.word, Math.min(easiest.get(e.word) ?? Infinity, rank(e)));
+  const used = (e: T) => (rank(e) === easiest.get(e.word) ? (usage.get(e.word) ?? 0) : 0);
+  return levels.map((level) => entries.filter((e) => e.level === level).sort((a, b) => used(b) - used(a)));
 }

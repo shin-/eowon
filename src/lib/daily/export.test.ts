@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { countUsage, parseExport } from "./export";
+import { countUsage, parseExport, sortByUsage } from "./export";
 
 const feat = (att: string, val: string) => `<feat att="${att}" val="${val}" />`;
 const entry = (id: string, word: string, { unit = "단어", level = "초급", origin = "", en = ["x"], examples = [] as string[] } = {}) => `
@@ -45,4 +45,19 @@ test("usage counts a word with its particles and endings, once per longest match
 
 test("a word's own examples don't count toward it", () => {
   expect(countUsage([{ word: "세상", examples: ["세상이 넓다"] }]).get("세상") ?? 0).toBe(0);
+});
+
+test("inside a level, the most used words come first", () => {
+  const w = (word: string, level: string, ...examples: string[]) => ({ word, level, examples });
+  const all = [w("발표", "중급"), w("발전", "중급"), w("가", "초급", "발전이 있다", "발전을", "발표를")];
+  expect(sortByUsage(all, ["초급", "중급"]).map((l) => l.map((e) => e.word))).toEqual([["가"], ["발전", "발표"]]);
+});
+
+test("a rare word gets no credit for an easier word spelled the same", () => {
+  const w = (word: string, level: string, origin: string | null, ...examples: string[]) => ({ word, level, origin, examples });
+  const all = [
+    w("축구", "고급", "畜狗"), w("축사", "고급", "畜舍"), w("축구", "초급", "蹴球"),
+    w("가다", "초급", null, "축구를 하다", "축구가 좋다", "축사에"),
+  ];
+  expect(sortByUsage(all, ["초급", "고급"])[1].map((e) => e.origin)).toEqual(["畜舍", "畜狗"]);
 });

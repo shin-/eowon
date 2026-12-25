@@ -4,7 +4,7 @@ A small personal web app for learning Sino-Korean vocabulary. Type a Korean word
 
 - Word data: the 국립국어원 [한국어기초사전 Open API](https://krdict.korean.go.kr/eng/openApi/openApiInfo) (krdict). This is a learners' dictionary of about 50,000 entries, so rarer compounds may be missing.
 - Character meanings: the Unicode [Unihan](https://www.unicode.org/charts/unihan.html) database, bundled as `data/hanja.json`. See `LICENSE-UNICODE.txt`.
-- Hanja of the day: `data/daily.json`, generated from krdict and the Unihan list of characters taught in Korean schools. Its words and translations come from the 국립국어원 한국어기초사전 and, like the original, that file is shared under a [Creative Commons Attribution-ShareAlike](https://krdict.korean.go.kr/eng/kboardPolicy/copyRightTermsInfo) license.
+- Hanja of the day: `data/daily.json`, generated from krdict and the Unihan list of characters taught in Korean schools. Its words and translations come from the 국립국어원 한국어기초사전 and, like the original, that file is shared under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). A few explicit words are left out and two translations corrected; both lists are in `scripts/build-daily.mts`.
 - Search history is kept in your browser's `localStorage` only.
 
 ## Setup
