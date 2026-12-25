@@ -16,7 +16,7 @@ const DERIVED = /(?:하다|되다|시키다|스럽다|롭다)$/;
 export function selectWords(levels: DictEntry[][], hanja: string, max = MAX_WORDS): DailyWord[] {
   const groups = new Map<string, { row: DailyWord; isNoun: boolean }>();
   for (const { word, origin, glosses } of levels.flat()) {
-    if (!origin?.includes(hanja) || !glosses[0] || /\s/.test(word)) continue;
+    if (!origin?.includes(hanja) || !glosses[0] || /\s|^-|-$/.test(word)) continue; // no phrases or affixes
     const derived = DERIVED.test(word) && DERIVED.test(origin);
     const key = `${derived ? word.replace(DERIVED, "") : word}\u0000${derived ? origin.replace(DERIVED, "") : origin}`;
     const group = groups.get(key);
@@ -26,9 +26,9 @@ export function selectWords(levels: DictEntry[][], hanja: string, max = MAX_WORD
   return [...groups.values()].slice(0, max).map((g) => g.row);
 }
 
-/** Unihan definition without its "Kangxi radical 212" notes; undefined if nothing else is left. */
+/** Unihan definition without its radical, astronomy and divination notes; undefined if nothing else is left. */
 export function cleanMeaning(en: string | undefined): string | undefined {
-  const parts = (en ?? "").split(";").map((p) => p.trim()).filter((p) => p && !/\bradical\b/i.test(p));
+  const parts = (en ?? "").split(";").map((p) => p.trim()).filter((p) => p && !/\b(?:radical|lunar mansion|trigram|hexagram)\b/i.test(p));
   return parts.slice(0, 4).join("; ") || undefined;
 }
 

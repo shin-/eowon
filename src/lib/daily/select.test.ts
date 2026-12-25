@@ -54,3 +54,12 @@ test("shuffle is a deterministic permutation", () => {
   expect(shuffle(xs, 1)).not.toEqual(xs);
   expect([...shuffle(xs, 1)].sort((a, b) => a - b)).toEqual(xs);
 });
+
+test("prefixes and suffixes are not words", () => {
+  expect(words([[e("-발", "發"), e("발-", "發"), e("출발", "出發")]])).toEqual(["출발"]);
+});
+
+test("meanings drop astronomy and divination notes", () => {
+  expect(cleanMeaning("a star, planet; 25th lunar mansion, determinative star α Hydrae (Alphard)")).toBe("a star, planet");
+  expect(cleanMeaning("profit, benefit; trigram ☰; hexagram ䷩")).toBe("profit, benefit");
+});
