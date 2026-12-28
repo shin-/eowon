@@ -2,6 +2,7 @@
 import { dayKey, parseDay } from "../day";
 
 export type View = "day" | "week" | "month";
+/** `anchor` is the date asked for, not the start of the period, so switching views keeps it. */
 export type Period = { view: View; anchor: string; days: string[]; label: string; prev: string; next: string | null };
 
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -43,5 +44,5 @@ export function parsePeriod(view: string | undefined, date: string | undefined, 
   const days: string[] = [];
   for (let d = start; d <= end; d = addDays(d, 1)) days.push(dayKey(d));
   const nextKey = dayKey(next);
-  return { view: v, anchor: dayKey(start), days, label, prev: dayKey(prev), next: nextKey > dayKey(now) ? null : nextKey };
+  return { view: v, anchor: dayKey(at), days, label, prev: dayKey(prev), next: nextKey > dayKey(now) ? null : nextKey };
 }
