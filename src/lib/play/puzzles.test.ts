@@ -1,0 +1,75 @@
+import { expect, test } from "vitest";
+import type { ExportEntry } from "../daily/export";
+import { buildPuzzles } from "./puzzles";
+
+const e = (word: string, origin: string | null, gloss: string, level = "초급", examples: string[] = []): ExportEntry => ({
+  id: word, word, origin, supNo: 0, pos: "", glosses: gloss ? [gloss] : [], level, examples,
+});
+/** An entry whose examples use `word` n times. */
+const uses = (word: string, n: number) => e("예문", null, "", "없음", Array(n).fill(`${word}을 보다`));
+const words = (entries: ExportEntry[]) => buildPuzzles(entries).map((round) => round.map((p) => p.word));
+
+test("beginner and intermediate words go to round 1, advanced to round 2, ungraded nowhere", () => {
+  const all = [e("친절", "親切", "kindness"), e("발전", "發展", "development", "중급"), e("곤충", "昆蟲", "insect", "고급"), e("학교", "學校", "school", "없음"), uses("곤충", 11)];
+  expect(words(all)).toEqual([["친절", "발전"], ["곤충"]]);
+});
+
+test("advanced words need 11 uses in the examples", () => {
+  expect(words([e("곤충", "昆蟲", "insect", "고급"), uses("곤충", 10)])[1]).toEqual([]);
+  expect(words([e("곤충", "昆蟲", "insect", "고급"), uses("곤충", 11)])[1]).toEqual(["곤충"]);
+});
+
+test("an advanced word sharing its spelling with another word is left out", () => {
+  expect(words([e("비행", "卑行", "wrongdoing", "고급"), e("비행", "飛行", "flight", "고급"), uses("비행", 50)])[1]).toEqual([]);
+});
+
+test.each([
+  ["one syllable", e("산", "山", "mountain")],
+  ["five syllables", e("고등학교생", "高等學校生", "student")],
+  ["part native", e("공부하다", "工夫하다", "study")],
+  ["two spellings", e("신세", "身世/身勢", "condition")],
+  ["no translation", e("친절", "親切", "")],
+  ["irregular reading", e("숫자", "數字", "number")],
+  ["explicit", e("매춘", "賣春", "prostitution")],
+  ["translation is the Korean sound", e("전세", "傳貰", "jeonse")],
+])("left out: %s", (_, entry) => expect(words([entry])).toEqual([[], []]));
+
+test("a corrected translation replaces krdict's", () => {
+  expect(buildPuzzles([e("고전", "古典", "convenience; customary")])[0][0].gloss).toBe("classics; old book");
+});
+
+test("the given character is in the word once, and the choice is stable", () => {
+  const pick = () => buildPuzzles([e("매일매주", "每日每週", "all the time")])[0][0].hanja;
+  expect(["日", "週"]).toContain(pick());
+  expect(pick()).toBe(pick());
+});
+
+test("alternates share the character and a translation", () => {
+  const all = [
+    e("교교", "校校", "x"), e("교장", "校長", "being principal; head"), e("학교장", "學校長", "the Principal"),
+    e("교장하다", "校長하다", "principal"), e("원장", "院長", "principal"), e("교문", "校門", "school gate"), e("장교", "長校", "head"),
+  ];
+  const p = buildPuzzles(all)[0].find((p) => p.word === "교장")!;
+  expect(p.alternates).toEqual(p.hanja === "校" ? ["학교장", "장교"] : ["학교장", "원장", "장교"]);
+});
+
+test("more than 6 alternates is too vague", () => {
+  const rivals = ["가", "나", "다", "라", "마", "바", "사"].map((w) => e(w, "校舍", "principal", "고급"));
+  const at = (n: number) => words([e("교사", "校舍", "principal"), ...rivals.slice(0, n)])[0];
+  expect(at(6)).toEqual(["교사"]);
+  expect(at(7)).toEqual([]);
+});
+
+test("a character with too many alternates gives way to the word's other one", () => {
+  const rivals = ["가", "나", "다", "라", "마", "바", "사"].map((w) => e(w, "校", "principal", "고급"));
+  expect(buildPuzzles([e("교장", "校長", "principal"), ...rivals])[0][0].hanja).toBe("長");
+});
+
+test("translations that contain the Korean sound are dropped from the prompt", () => {
+  expect(buildPuzzles([e("한정식", "韓定食", "hanjeongsik; Korean table d'hote")])[0][0].gloss).toBe("Korean table d'hote");
+  expect(words([e("남산", "南山", "Namsan Mountain")])[0]).toEqual([]);
+});
+
+test("grim or explicit words are kept out of the game", () => {
+  expect(words([e("자살", "自殺", "suicide"), e("성기", "性器", "genitals")])[0]).toEqual([]);
+});
