@@ -7,6 +7,7 @@ import { dayKey } from "@/lib/day";
 import { PALETTE } from "@/lib/palette";
 import { Colored } from "./Colored";
 import { DailyRing } from "./DailyRing";
+import { KrdictCredit } from "./KrdictCredit";
 
 const COLOR = 0;
 
@@ -104,16 +105,7 @@ export function DailyHanja() {
               ))}
             </ul>
           </div>
-          <p className="mt-6 text-center text-xs text-stone-600 dark:text-stone-400">
-            Words adapted from the{" "}
-            <a href="https://krdict.korean.go.kr/eng" className="underline">
-              Korean Learners&apos; Dictionary
-            </a>{" "}
-            (국립국어원),{" "}
-            <a href="https://creativecommons.org/licenses/by-sa/2.0/kr/" className="underline">
-              CC BY-SA 2.0 KR
-            </a>
-          </p>
+          <KrdictCredit />
         </>
       )}
     </section>

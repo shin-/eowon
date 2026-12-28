@@ -41,7 +41,7 @@ export function hintFor(p: Puzzle, attempt: number): Hint {
 
 function solutionOf(p: Puzzle): Solution {
   const chars = Array.from(p.origin);
-  const distinct = [...new Set(chars)];
+  const distinct = [...new Set([p.hanja, ...chars])]; // the given Hanja first: it has that color in play too
   const syllables = Array.from(p.word);
   return {
     word: p.word,

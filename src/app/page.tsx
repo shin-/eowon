@@ -1,5 +1,4 @@
 import { after, connection } from "next/server";
-import Link from "next/link";
 import { Suspense } from "react";
 import { getDictionary } from "@/lib/dictionary";
 import { searchEvents } from "@/lib/metrics/events";
@@ -9,16 +8,14 @@ import { getWordResults } from "@/lib/service";
 import { DailyHanja } from "./components/DailyHanja";
 import { RecentSearches } from "./components/RecentSearches";
 import { RecordSearch } from "./components/RecordSearch";
+import { SiteHeader } from "./components/SiteHeader";
 import { SearchBox } from "./components/SearchBox";
 import { WordCards } from "./components/WordCards";
 
 export default function Page({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight leading-0">
-        <Link href="/">어원</Link> <span className="font-hanja text-stone-500">語源</span>
-      </h1>
-      <h2 className="italic text-sm">Look up a word, discover the hanja</h2>
+      <SiteHeader playLink />
       <Suspense fallback={<SearchBox initial="" />}>
         <Results searchParams={searchParams} />
       </Suspense>

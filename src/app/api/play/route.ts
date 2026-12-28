@@ -2,6 +2,7 @@ import { puzzleFor } from "@/lib/play/data";
 import { judge, viewOf } from "@/lib/play/game";
 import { ATTEMPTS, type PlayRequest } from "@/lib/play/types";
 
+const noStore = { headers: { "Cache-Control": "no-store" } };
 const invalid = () => Response.json({ error: "Invalid request" }, { status: 400 });
 
 /** The puzzle for a round of the visitor's own calendar date (YYYY-MM-DD), without its answer. */
@@ -9,7 +10,7 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const puzzle = puzzleFor(params.get("date") ?? "", Number(params.get("round")));
   if (!puzzle) return invalid();
-  return Response.json(viewOf(puzzle), { headers: { "Cache-Control": "public, max-age=3600" } });
+  return Response.json(viewOf(puzzle), noStore);
 }
 
 /** Judges one attempt. Nothing is stored here: the browser keeps the game and says which attempt this is. */
@@ -28,5 +29,5 @@ export async function POST(request: Request) {
   if (!puzzle) return invalid();
   // The list was regenerated since this player's puzzle was loaded.
   if (hanja !== puzzle.hanja || prompt !== puzzle.gloss) return Response.json({ error: "Puzzle changed" }, { status: 409 });
-  return Response.json(judge(puzzle, attempt, guess), { headers: { "Cache-Control": "no-store" } });
+  return Response.json(judge(puzzle, attempt, guess), noStore);
 }

@@ -14,6 +14,8 @@ const turn = { day: DAY, round: 1, attempt: 1, hanja: p.hanja, prompt: p.gloss, 
 test("GET gives the puzzle without the answer", async () => {
   const res = await get(`date=${DAY}&round=1`);
   expect(res.status).toBe(200);
+  // Cached, a puzzle that has since changed would come straight back after a 409.
+  expect(res.headers.get("cache-control")).toBe("no-store");
   const text = await res.text();
   expect(Object.keys(JSON.parse(text)).sort()).toEqual(["hanja", "meaning", "prompt", "reading"]);
   expect(text).not.toContain(p.word);

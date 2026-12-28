@@ -37,9 +37,13 @@ test("the solution explains every Hanja, each in its own color", () => {
   expect(hanja.every((h) => h.meaning)).toBe(true);
 });
 
+test("the given Hanja has the first color wherever it is in the word, so the color never tells", () => {
+  expect(judge({ ...kind, hanja: "切" }, 4, null).solution!.hanja.map((h) => h.color)).toEqual([1, 0]);
+});
+
 test("a repeated Hanja keeps its color", () => {
   const p: Puzzle = { hanja: "日", word: "매일매주", origin: "每日每週", gloss: "x", alternates: [] };
-  expect(judge(p, 4, null).solution!.hanja.map((h) => h.color)).toEqual([0, 1, 0, 2]);
+  expect(judge(p, 4, null).solution!.hanja.map((h) => h.color)).toEqual([1, 0, 1, 2]);
 });
 
 const list = ["가", "나", "다", "라", "마", "바"].map((word): Puzzle => ({ ...kind, word }));
