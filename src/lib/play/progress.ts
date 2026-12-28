@@ -1,3 +1,4 @@
+import { dayKey } from "../day";
 import { ATTEMPTS, ROUNDS, type Hint, type PlayReply, type PuzzleView, type Solution } from "./types";
 
 /** `tries` holds each attempt used so far: the guess, or null for a skip. */
@@ -51,7 +52,7 @@ const isSolution = (v: unknown) =>
 
 const isRound = (v: unknown) =>
   isObj(v) && strings(v.puzzle, "hanja", "reading", "meaning", "prompt") &&
-  all(v.tries, (t) => t === null || isText(t)) && (v.tries as unknown[]).length <= ATTEMPTS &&
+  all(v.tries, (t) => t === null || isText(t)) && (v.tries as unknown[]).length <= (v.solution === null ? ATTEMPTS - 1 : ATTEMPTS) &&
   (v.hint === null || all(v.hint, isText)) && typeof v.solved === "boolean" && (v.solution === null || isSolution(v.solution));
 
 /** The saved game for `day`; null if there is none, it's from another day, or it can't be read. */
@@ -66,10 +67,24 @@ export function loadGame(day: string): Game | null {
   }
 }
 
+/** Saves the game, unless it's from another day and would replace today's: a tab can stay open past midnight. */
 export function saveGame(game: Game): void {
+  const today = dayKey(new Date());
+  if (game.day !== today && loadGame(today)) return;
   try {
     localStorage.setItem(GAME_KEY, JSON.stringify(game));
   } catch {
     // Storage full or unavailable (e.g. private mode): the game still works, but isn't remembered.
   }
 }
+
+export function clearGame(): void {
+  try {
+    localStorage.removeItem(GAME_KEY);
+  } catch {
+    // Unavailable storage holds no game.
+  }
+}
+
+/** Whether the page is served from this computer, where the game can be reset for testing. */
+export const isLocalHost = (hostname: string): boolean => ["localhost", "127.0.0.1", "[::1]"].includes(hostname);

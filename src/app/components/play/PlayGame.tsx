@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dayKey } from "@/lib/day";
-import { applyReply, GAME_KEY, isAhead, isFinished, isOver, loadGame, openRound, saveGame, type Game } from "@/lib/play/progress";
+import { applyReply, clearGame, GAME_KEY, isAhead, isFinished, isLocalHost, isOver, loadGame, openRound, saveGame, type Game } from "@/lib/play/progress";
 import { type PlayReply, type PlayRequest, type PuzzleView } from "@/lib/play/types";
 import { RoundPlay } from "./RoundPlay";
 import { RoundSummary } from "./RoundSummary";
 
 const TIMEOUT_MS = 10_000;
+/** After a reply, a second click on Skip within this time is taken for a double click, not another skip. */
+const SKIP_PAUSE_MS = 500;
 const today = () => dayKey(new Date());
 
 /** The daily game. The server judges each attempt; the game itself lives here and in local storage. */
@@ -18,6 +20,7 @@ export function PlayGame() {
   /** The latest game and whether a request is running, readable between renders: a double click must not send twice. */
   const current = useRef<Game | null>(null);
   const running = useRef(false);
+  const repliedAt = useRef(0);
   /** True once the player has acted, so focus moves with the game but isn't taken when the page opens. */
   const [acted, setActed] = useState(false);
 
@@ -89,6 +92,7 @@ export function PlayGame() {
     const sent = current.current;
     const round = sent?.rounds.at(-1);
     if (!sent || !round || isOver(round)) return;
+    if (guess === null && performance.now() - repliedAt.current < SKIP_PAUSE_MS) return;
     setActed(true);
     void run(async () => {
       const body: PlayRequest = {
@@ -113,6 +117,7 @@ export function PlayGame() {
       const next = applyReply(sent, guess, reply);
       saveGame(next);
       show(next);
+      repliedAt.current = performance.now();
     }, "Couldn't check your answer. Try again: this attempt hasn't been used.");
   }
 
@@ -123,6 +128,14 @@ export function PlayGame() {
     const saved = loadGame(g.day);
     if (saved && isAhead(saved, g)) return show(saved);
     void run(() => loadRound(g), "Couldn't load the next word. Try again.");
+  }
+
+  function reset() {
+    clearGame();
+    current.current = null;
+    setGame(null);
+    setActed(false);
+    begin();
   }
 
   if (!game) {
@@ -172,6 +185,12 @@ export function PlayGame() {
         </div>
       )}
       {finished && <p className="text-center text-stone-700 dark:text-stone-300">Come back tomorrow for two new words.</p>}
+      {/* The server never renders this: there is no game until the page has loaded. */}
+      {isLocalHost(window.location.hostname) && (
+        <button type="button" onClick={reset} disabled={busy} className="self-center text-xs text-stone-600 underline disabled:opacity-60 dark:text-stone-400">
+          Reset game (localhost only)
+        </button>
+      )}
     </div>
   );
 }

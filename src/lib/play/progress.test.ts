@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { applyReply, checkGuess, GAME_KEY, isAhead, isFinished, isOver, loadGame, openRound, saveGame, type Game } from "./progress";
+import { applyReply, checkGuess, clearGame, GAME_KEY, isAhead, isFinished, isLocalHost, isOver, loadGame, openRound, saveGame, type Game } from "./progress";
 import type { PlayReply, PuzzleView, Solution } from "./types";
 
 beforeEach(() => localStorage.clear());
@@ -85,4 +85,38 @@ test("storage that throws is ignored", () => {
   vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => { throw new Error("denied"); });
   expect(() => saveGame(start())).not.toThrow();
   expect(loadGame(DAY)).toBeNull();
+});
+
+test("a tab still on an older day never overwrites today's game", () => {
+  vi.useFakeTimers({ now: new Date(2026, 11, 29, 9) });
+  try {
+    const now = { ...start(), day: "2026-12-29" };
+    saveGame(now);
+    saveGame(start()); // yesterday's tab
+    expect(loadGame("2026-12-29")).toEqual(now);
+    // A game saved while the clock was wrong doesn't block today's.
+    saveGame({ ...start(), day: "2027-05-01" });
+    saveGame(now);
+    expect(loadGame("2026-12-29")).toEqual(now);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test("a round with no attempts left and no result can't be continued, so it isn't loaded", () => {
+  saveGame({ day: DAY, rounds: [{ ...start().rounds[0], tries: [null, null, null, null] }] });
+  expect(loadGame(DAY)).toBeNull();
+});
+
+test("clearGame forgets the saved game and nothing else", () => {
+  localStorage.setItem("other", "kept");
+  saveGame(start());
+  clearGame();
+  expect(loadGame(DAY)).toBeNull();
+  expect(localStorage.getItem("other")).toBe("kept");
+});
+
+test("only this computer's own addresses count as local", () => {
+  for (const host of ["localhost", "127.0.0.1", "[::1]"]) expect(isLocalHost(host), host).toBe(true);
+  for (const host of ["eowon.joffrey.eu", "localhost.example.com", "192.168.1.5", ""]) expect(isLocalHost(host), host).toBe(false);
 });

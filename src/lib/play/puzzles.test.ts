@@ -73,3 +73,31 @@ test("translations that contain the Korean sound are dropped from the prompt", (
 test("grim or explicit words are kept out of the game", () => {
   expect(words([e("자살", "自殺", "suicide"), e("성기", "性器", "genitals")])[0]).toEqual([]);
 });
+
+test("singular and plural translations are the same answer", () => {
+  const all = [e("장점", "長點", "strength; merit"), e("강점", "強點", "strengths"), e("약점", "弱點", "weaknesses")];
+  const p = buildPuzzles(all)[0].find((p) => p.word === "강점")!;
+  expect(p.hanja === "點" ? p.alternates : ["장점"]).toEqual(["장점"]);
+  expect(buildPuzzles([e("규칙", "規則", "rule"), e("수칙", "守則", "rules")])[0].flatMap((q) => (q.hanja === "則" ? q.alternates : []))).not.toEqual([]);
+});
+
+test.each([
+  ["백일", "百日", "baegil"],
+  ["태권도", "跆拳道", "taekwondo"],
+  ["경로석", "敬老席", "gyeongnoseok"],
+  ["국악", "國樂", "gugak"],
+  ["국민", "國民", "gungmin"],
+  ["신라", "新羅", "Silla Kingdom"],
+  ["전세금", "傳貰金", "jeonse deposits"],
+])("the sound is recognized however it is romanized: %s", (word, origin, gloss) => {
+  expect(words([e(word, origin, gloss)])[0]).toEqual([]);
+  expect(buildPuzzles([e(word, origin, `${gloss}; plain English`)])[0][0].gloss).toBe("plain English");
+});
+
+test("krdict's stray marks are not shown", () => {
+  expect(buildPuzzles([e("척도", "尺度", "* yardstick")])[0][0].gloss).toBe("yardstick");
+});
+
+test("a misleading first translation is replaced in the game", () => {
+  expect(buildPuzzles([e("문장", "文章", "good writer")])[0][0].gloss).toBe("sentence");
+});

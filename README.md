@@ -4,7 +4,7 @@ A small personal web app for learning Sino-Korean vocabulary. Type a Korean word
 
 - Word data: the 국립국어원 [한국어기초사전 Open API](https://krdict.korean.go.kr/eng/openApi/openApiInfo) (krdict). This is a learners' dictionary of about 50,000 entries, so rarer compounds may be missing.
 - Character meanings: the Unicode [Unihan](https://www.unicode.org/charts/unihan.html) database, bundled as `data/hanja.json`. See `LICENSE-UNICODE.txt`.
-- Hanja of the day: `data/daily.json`, generated from krdict and the Unihan list of characters taught in Korean schools. Its words and translations come from the 국립국어원 한국어기초사전 and, like the original, that file is shared under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). A few explicit words are left out and two translations corrected; both lists are in `scripts/build-daily.mts`.
+- Hanja of the day: `data/daily.json`, generated from krdict and the Unihan list of characters taught in Korean schools. Its words and translations come from the 국립국어원 한국어기초사전 and, like the original, that file is shared under [CC BY-SA 2.0 KR](https://creativecommons.org/licenses/by-sa/2.0/kr/). A few explicit words are left out and three translations corrected; both lists are in `src/lib/daily/curated.ts`.
 - Daily game at `/play`: two rounds a day, each asking for a Korean word from one of its Hanja and its meaning, in four attempts with growing hints. Its puzzles are in `data/play.json`, from the same source and under the same license as the Hanja of the day. Guesses are checked on the server; progress is kept in the browser, and nothing about players is stored.
 - Search history is kept in your browser's `localStorage` only.
 
@@ -56,7 +56,7 @@ This reads krdict's full dictionary export rather than its API, which stops answ
 npx tsx scripts/build-play.mts
 ```
 
-This rebuilds `data/play.json` from the same export. Round 1 uses beginner and intermediate words, round 2 advanced words that appear at least 11 times in the example sentences. The rules are in `src/lib/play/puzzles.ts`. Rebuilding changes which day gets which word: anyone in the middle of a round starts it again with the new one.
+This rebuilds `data/play.json` from the same export. Round 1 uses beginner and intermediate words, round 2 advanced words that appear at least 11 times in the example sentences. The rules are in `src/lib/play/puzzles.ts`, and the hand-picked prompts and left-out words in `src/lib/play/prompts.ts`. Rebuilding changes which day gets which word: anyone in the middle of a round starts it again with the new one.
 
 ## Self-hosting with Docker
 

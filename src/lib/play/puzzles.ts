@@ -3,6 +3,7 @@ import { EXCLUDED, GLOSSES } from "../daily/curated";
 import { countUsage, type ExportEntry } from "../daily/export";
 import { cleanMeaning } from "../daily/select";
 import { lookupHanja } from "../hanja/data";
+import { NOT_FUN, PROMPTS } from "./prompts";
 
 /** One round: write `word` from one of its Hanja and its translation. Alternates are also right. */
 export type Puzzle = { hanja: string; word: string; origin: string; gloss: string; alternates: string[] };
@@ -12,9 +13,6 @@ export const MIN_USES = 11;
 /** Past this many other right answers the prompt is too vague. */
 export const MAX_ALTERNATES = 6;
 
-/** Fine to look up, but not to meet in a lighthearted game. */
-const NOT_FUN = new Set(["자살 自殺", "성기 性器", "성범죄 性犯罪", "거세 去勢", "나신 裸身"]);
-
 const HANJA_ONLY = /^\p{Script=Han}{2,4}$/u;
 const HANGUL_ONLY = /^[가-힣]+$/;
 const VERB_FORM = /(?:하다|되다|시키다)$/;
@@ -23,7 +21,7 @@ const INITIALS = "g kk n d tt r m b pp s ss  j jj ch k t p h".split(" ");
 const VOWELS = "a ae ya yae eo e yeo ye o wa wae oe yo u wo we wi yu eu ui i".split(" ");
 const FINALS = " k k k n n n t l k m l l l p l m p p t t ng t t k t p t".split(" ");
 
-/** Revised Romanization, syllable by syllable. */
+/** Romanized syllable by syllable, without the sound changes between them: see `rough`. */
 function romanize(word: string): string {
   return Array.from(word, (c) => {
     const n = c.charCodeAt(0) - 0xac00;
@@ -31,15 +29,24 @@ function romanize(word: string): string {
   }).join("");
 }
 
+/** Merges the consonants that sound changes and romanization systems swap ("baekil"/"baegil", "sinra"/"silla"). */
+const rough = (latin: string) =>
+  latin.replace(/ng|[gk]/g, "k").replace(/ch|j/g, "c").replace(/[dt]/g, "t").replace(/[bpm]/g, "p").replace(/[lrn]/g, "n").replace(/(.)\1+/g, "$1");
+
 /** The gloss without the parts that give the answer away by its sound ("hanjeongsik", "Namsan Mountain"). */
 function withoutSound(gloss: string, word: string): string {
-  const sound = romanize(word);
-  const tells = (p: string) => p.toLowerCase().replace(/-/g, "").split(/[^a-z]+/).includes(sound);
-  return gloss.split(";").map((p) => p.trim()).filter((p) => p && !tells(p)).join("; ");
+  // The whole word, or two or more of its syllables in a row ("jeonse deposits" for 전세금).
+  const sounds = new Set<string>();
+  for (let i = 0; i < word.length; i++) for (let j = i + 2; j <= word.length; j++) sounds.add(rough(romanize(word.slice(i, j))));
+  const tells = (p: string) => p.toLowerCase().replace(/-/g, "").split(/[^a-z]+/).some((t) => t && sounds.has(rough(t)));
+  return gloss.split(";").map((p) => p.replace(/^[\s*#]+/, "").trim()).filter((p) => p && !tells(p)).join("; ");
 }
 
+/** The separate translations in a gloss, in a form that ignores articles and plurals. */
 const translations = (gloss: string) =>
-  gloss.split(";").map((p) => p.trim().toLowerCase().replace(/^(?:being|to|an?|the) /, "")).filter(Boolean);
+  gloss.split(";")
+    .map((p) => p.replace(/^[\s*#]+/, "").trim().toLowerCase().replace(/^(?:being|to|an?|the) /, "").replace(/(?<=[a-z]{3})(?<!s)s$/, ""))
+    .filter(Boolean);
 
 const key = (e: ExportEntry) => `${e.word} ${e.origin}`;
 
@@ -70,7 +77,7 @@ export function buildPuzzles(entries: ExportEntry[]): [Puzzle[], Puzzle[]] {
     if (round === null || !e.origin || seen.has(key(e)) || EXCLUDED.has(key(e)) || NOT_FUN.has(key(e))) continue;
     if (!HANJA_ONLY.test(e.origin) || !HANGUL_ONLY.test(e.word) || !alignWord(e.word, e.origin).aligned) continue;
     if (round === 1 && ((usage.get(e.word) ?? 0) < MIN_USES || spellings.get(e.word)!.size > 1)) continue;
-    const gloss = withoutSound(GLOSSES[key(e)] ?? e.glosses[0] ?? "", e.word);
+    const gloss = withoutSound(PROMPTS[key(e)] ?? GLOSSES[key(e)] ?? e.glosses[0] ?? "", e.word);
     if (!gloss) continue;
 
     const { word, origin } = e;

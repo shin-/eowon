@@ -36,11 +36,12 @@ export function RoundPlay({
   const input = useRef<HTMLInputElement>(null);
   const attempt = tries.length + 1;
 
-  // After each attempt, ready for the next one: an empty, focused box.
+  // After each attempt, ready for the next one: an empty, focused box. Anything typed while waiting is kept.
+  const [sent, setSent] = useState("");
   const [seen, setSeen] = useState(tries.length);
   if (seen !== tries.length) {
     setSeen(tries.length);
-    setValue("");
+    if (value === sent) setValue("");
     setSlip(null);
   }
   useEffect(() => {
@@ -54,8 +55,13 @@ export function RoundPlay({
       input.current?.focus();
       return;
     }
+    submit(checked.guess);
+  }
+
+  function submit(answer: string | null) {
     setSlip(null);
-    onAttempt(checked.guess);
+    setSent(value);
+    onAttempt(answer);
   }
 
   const last = tries.at(-1);
@@ -76,7 +82,7 @@ export function RoundPlay({
         </p>
       </div>
 
-      <div className="flex flex-col items-center gap-2">
+      <div id="play-hanja" className="flex flex-col items-center gap-2">
         <p lang="ko" className={`font-hanja text-8xl leading-none ${TINT}`}>
           {puzzle.hanja}
         </p>
@@ -86,7 +92,7 @@ export function RoundPlay({
         <p className="text-sm text-stone-600 dark:text-stone-400">{puzzle.meaning}</p>
       </div>
 
-      <p className="text-lg">
+      <p id="play-prompt" className="text-lg">
         Using this character, write <strong>“{puzzle.prompt}”</strong>
       </p>
 
@@ -133,7 +139,7 @@ export function RoundPlay({
             if (e.key === "Enter" && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault();
           }}
           aria-label="Your answer in Hangul"
-          aria-describedby="play-message"
+          aria-describedby="play-hanja play-prompt play-message"
           aria-invalid={slip !== null}
           autoComplete="off"
           autoCorrect="off"
@@ -152,7 +158,7 @@ export function RoundPlay({
         <button
           type="button"
           disabled={busy}
-          onClick={() => onAttempt(null)}
+          onClick={() => submit(null)}
           className="rounded-lg border border-stone-300 px-4 py-2 hover:border-stone-500 disabled:opacity-60 dark:border-stone-700"
         >
           {attempt < ATTEMPTS ? "Skip" : "Show answer"}
