@@ -17,6 +17,7 @@ export function RoundSummary({ number, round, focus }: { number: number; round: 
 
   const colors = solution.hanja.map((h) => h.color);
   const answer = solved ? tries.at(-1) : null;
+  const misses = solved ? tries.slice(0, -1) : tries;
   const others = solution.alternates.filter((w) => w !== answer);
   const search = (w: string) => `/?q=${encodeURIComponent(w)}`;
 
@@ -54,6 +55,17 @@ export function RoundSummary({ number, round, focus }: { number: number; round: 
         ))}
       </ul>
 
+      {misses.length > 0 && (
+        <p className="text-sm text-stone-600 dark:text-stone-400">
+          {solved ? "Earlier tries" : "Your tries"}:{" "}
+          {misses.map((t, i) => (
+            <span key={i}>
+              {i > 0 && " · "}
+              {t === null ? "skipped" : <span lang="ko">{t}</span>}
+            </span>
+          ))}
+        </p>
+      )}
       {answer && answer !== solution.word && (
         <p className="text-sm">
           Your answer, <Link href={search(answer)} lang="ko" className="underline">{answer}</Link>, is right too.
