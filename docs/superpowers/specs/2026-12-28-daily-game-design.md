@@ -1,7 +1,7 @@
 # Daily word game — design
 
 Date: 2026-12-28
-Status: awaiting approval
+Status: approved 2026-12-28
 
 ## Intent
 
