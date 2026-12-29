@@ -7,17 +7,36 @@ beforeEach(() => localStorage.clear());
 afterEach(() => vi.restoreAllMocks());
 
 const DAY = "2026-12-28";
-const puzzle: PuzzleView = { hanja: "親", reading: "친", meaning: "intimate", prompt: "kindness" };
+const puzzle: PuzzleView = { hanja: "親", reading: "친", meaning: "intimate", prompt: "kindness", sounds: ["친"] };
 const solution: Solution = { word: "친절", gloss: "kindness", alternates: [], hanja: [{ char: "親", reading: "친", meaning: "", color: 0 }] };
 const miss = (hint: PlayReply["hint"]): PlayReply => ({ correct: false, hint, solution: null });
 const win: PlayReply = { correct: true, hint: null, solution };
 const start = (): Game => openRound({ day: DAY, rounds: [] }, puzzle);
 
 test("checkGuess trims and composes, and stops slips before they cost an attempt", () => {
-  expect(checkGuess(" 친절 ", [])).toEqual({ guess: "친절" });
-  expect(checkGuess("친절".normalize("NFD"), [])).toEqual({ guess: "친절" });
-  for (const slip of ["", "  ", "친ㅈ", "abc", "친 절", "가".repeat(11)]) expect(checkGuess(slip, []), slip).toHaveProperty("problem");
-  expect(checkGuess("친구", ["친구", null])).toHaveProperty("problem");
+  expect(checkGuess(" 친절 ", [], puzzle)).toEqual({ guess: "친절" });
+  expect(checkGuess("친절".normalize("NFD"), [], puzzle)).toEqual({ guess: "친절" });
+  for (const slip of ["", "  ", "친ㅈ", "abc", "친 절", "친".repeat(11)]) expect(checkGuess(slip, [], puzzle), slip).toHaveProperty("problem");
+  expect(checkGuess("친구", ["친구", null], puzzle)).toHaveProperty("problem");
+});
+
+test("one syllable is never an answer", () => {
+  expect(checkGuess("친", [], puzzle)).toEqual({ problem: "The answer has at least two syllables." });
+});
+
+test("a word without the character's syllable is stopped, whichever way it is read", () => {
+  const reason: PuzzleView = { hanja: "理", reading: "이", meaning: "reason", prompt: "reason", sounds: ["이", "리"] };
+  expect(checkGuess("이유", [], reason)).toEqual({ guess: "이유" });
+  expect(checkGuess("원리", [], reason)).toEqual({ guess: "원리" });
+  expect(checkGuess("원인", [], reason)).toEqual({ problem: "Your word needs 이, or another reading of 理." });
+  expect(checkGuess("우정", [], puzzle)).toEqual({ problem: "Your word needs 친 in it." });
+});
+
+test("a game saved before readings were sent can still be played", () => {
+  const old: PuzzleView = { hanja: "親", reading: "친", meaning: "intimate", prompt: "kindness" };
+  saveGame(openRound({ day: DAY, rounds: [] }, old));
+  expect(loadGame(DAY)).not.toBeNull();
+  expect(checkGuess("우정", [], old)).toEqual({ guess: "우정" });
 });
 
 test("a miss and a skip each use an attempt and bring the hint", () => {
@@ -68,7 +87,7 @@ test("corrupt or misshapen data loads as no game", () => {
   const ok = applyReply(start(), "친절", win);
   const bad: unknown[] = [
     "x", null, [], { day: DAY }, { day: DAY, rounds: [{}] }, { day: DAY, rounds: [] }, { ...ok, rounds: [ok.rounds[0], ok.rounds[0], ok.rounds[0]] },
-    { day: DAY, rounds: [{ ...ok.rounds[0], tries: [5] }] }, { day: DAY, rounds: [{ ...ok.rounds[0], solution: { word: "친절" } }] },
+    { day: DAY, rounds: [{ ...ok.rounds[0], tries: [5] }] }, { day: DAY, rounds: [{ ...ok.rounds[0], puzzle: { ...puzzle, sounds: "친" } }] }, { day: DAY, rounds: [{ ...ok.rounds[0], solution: { word: "친절" } }] },
     { day: DAY, rounds: [{ ...ok.rounds[0], hint: "친" }] }, { day: DAY, rounds: [{ ...ok.rounds[0], puzzle: { hanja: "親" } }] },
     { day: DAY, rounds: [{ ...ok.rounds[0], solution: { ...solution, hanja: [{ char: "親" }] } }] },
   ];
@@ -119,4 +138,10 @@ test("clearGame forgets the saved game and nothing else", () => {
 test("only this computer's own addresses count as local", () => {
   for (const host of ["localhost", "127.0.0.1", "[::1]"]) expect(isLocalHost(host), host).toBe(true);
   for (const host of ["eowon.joffrey.eu", "localhost.example.com", "192.168.1.5", ""]) expect(isLocalHost(host), host).toBe(false);
+});
+
+test("the character's syllable counts when a compound adds ㅅ under it", () => {
+  const car: PuzzleView = { hanja: "車", reading: "차", meaning: "car", prompt: "road", sounds: ["차", "거"] };
+  expect(checkGuess("찻길", [], car)).toEqual({ guess: "찻길" });
+  expect(checkGuess("창문", [], car)).toHaveProperty("problem");
 });

@@ -84,7 +84,9 @@ export function buildPuzzles(entries: ExportEntry[]): [Puzzle[], Puzzle[]] {
     const choices = Array.from(origin)
       .filter((h) => origin.split(h).length === 2 && cleanMeaning(lookupHanja(h)?.en))
       .map((hanja) => ({ hanja, word, origin, gloss, alternates: alternates(word, hanja, gloss) }))
-      .filter((p) => p.alternates.length <= MAX_ALTERNATES);
+      .filter((p) => p.alternates.length <= MAX_ALTERNATES)
+      // Answers have at least two syllables. Dropped only now, so that the lists, and so each day's words, stay the same.
+      .map((p) => ({ ...p, alternates: p.alternates.filter((w) => w.length > 1) }));
     if (choices.length === 0) continue;
     seen.add(key(e));
     // Any fixed rule works; this one doesn't always favor the first character.

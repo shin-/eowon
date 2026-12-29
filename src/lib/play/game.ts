@@ -1,3 +1,4 @@
+import { initialForm } from "../breakdown/align";
 import { indexForDay } from "../daily/pick";
 import { cleanMeaning } from "../daily/select";
 import { lookupHanja } from "../hanja/data";
@@ -27,7 +28,10 @@ export function pickPuzzle(list: Puzzle[], day: string, conflicts: (p: Puzzle) =
 
 /** What the player sees at the start. Never add the word or its alternates here. */
 export function viewOf(p: Puzzle): PuzzleView {
-  return { hanja: p.hanja, reading: Array.from(p.word)[position(p)], meaning: meaningOf(p.hanja), prompt: p.gloss };
+  const reading = Array.from(p.word)[position(p)];
+  const readings = [reading, ...(lookupHanja(p.hanja)?.ko ?? [])];
+  const sounds = [...new Set(readings.flatMap((r) => [r, initialForm(r) ?? r]))];
+  return { hanja: p.hanja, reading, meaning: meaningOf(p.hanja), prompt: p.gloss, sounds };
 }
 
 /** The hint shown on an attempt: none, then the length, the Hanja's place, and the other first consonants. */

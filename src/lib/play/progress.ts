@@ -15,11 +15,22 @@ export function openRound(game: Game, puzzle: PuzzleView): Game {
 export const isOver = (round: RoundState): boolean => round.solution !== null;
 export const isFinished = (game: Game): boolean => game.rounds.length === ROUNDS && game.rounds.every(isOver);
 
+/** Whether `word` contains `syllable`, also with the ㅅ some compounds add under an open one (차 in 찻길). */
+function hasSyllable(word: string, syllable: string): boolean {
+  const open = (syllable.charCodeAt(0) - 0xac00) % 28 === 0;
+  return word.includes(syllable) || (open && word.includes(String.fromCharCode(syllable.charCodeAt(0) + 19)));
+}
+
 /** Cleans up a typed answer, or says what's wrong with it. Problems never cost an attempt. */
-export function checkGuess(input: string, tries: (string | null)[]): { guess: string } | { problem: string } {
+export function checkGuess(input: string, tries: (string | null)[], puzzle: PuzzleView): { guess: string } | { problem: string } {
   const guess = input.normalize("NFC").trim();
   if (!guess) return { problem: "Type a word, or skip to the next hint." };
   if (!/^[가-힣]+$/.test(guess)) return { problem: "Write the word in Hangul, with complete syllables and no spaces." };
+  if (guess.length < 2) return { problem: "The answer has at least two syllables." };
+  const { hanja, reading, sounds } = puzzle;
+  if (sounds && !sounds.some((s) => hasSyllable(guess, s))) {
+    return { problem: sounds.length > 1 ? `Your word needs ${reading}, or another reading of ${hanja}.` : `Your word needs ${reading} in it.` };
+  }
   if (guess.length > 10) return { problem: "That's too long." };
   if (tries.includes(guess)) return { problem: `You already tried ${guess}.` };
   return { guess };
@@ -50,8 +61,10 @@ const isSolution = (v: unknown) =>
   isObj(v) && strings(v, "word", "gloss") && all(v.alternates, isText) &&
   all(v.hanja, (h) => isObj(h) && strings(h, "char", "reading", "meaning") && typeof h.color === "number");
 
+const isSounds = (v: unknown) => v === undefined || all(v, isText);
+
 const isRound = (v: unknown) =>
-  isObj(v) && strings(v.puzzle, "hanja", "reading", "meaning", "prompt") &&
+  isObj(v) && strings(v.puzzle, "hanja", "reading", "meaning", "prompt") && isSounds((v.puzzle as Obj).sounds) &&
   all(v.tries, (t) => t === null || isText(t)) && (v.tries as unknown[]).length <= (v.solution === null ? ATTEMPTS - 1 : ATTEMPTS) &&
   (v.hint === null || all(v.hint, isText)) && typeof v.solved === "boolean" && (v.solution === null || isSolution(v.solution));
 

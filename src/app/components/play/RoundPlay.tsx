@@ -49,7 +49,7 @@ export function RoundPlay({
   }, [focus, busy, tries.length]);
 
   function guess() {
-    const checked = checkGuess(value, tries);
+    const checked = checkGuess(value, tries, puzzle);
     if ("problem" in checked) {
       setSlip(checked.problem);
       input.current?.focus();

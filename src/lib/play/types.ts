@@ -3,8 +3,11 @@
 export const ROUNDS = 2;
 export const ATTEMPTS = 4;
 
-/** What the player sees at the start. `reading` is how the Hanja sounds in this word (女 is 여 in 여자). */
-export type PuzzleView = { hanja: string; reading: string; meaning: string; prompt: string };
+/**
+ * What the player sees at the start. `reading` is how the Hanja sounds in this word (女 is 여 in 여자), `sounds` every
+ * way it can sound in any word (여, 녀). Games saved before `sounds` existed don't have it.
+ */
+export type PuzzleView = { hanja: string; reading: string; meaning: string; prompt: string; sounds?: string[] };
 
 /** One string per syllable of the word, "" while it is still hidden. Null before the first hint. */
 export type Hint = string[] | null;

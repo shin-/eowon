@@ -14,8 +14,18 @@ test("hints reveal the length, then the character, then first consonants", () =>
 test("the view has the reading used in the word, and not the answer", () => {
   const view = viewOf({ hanja: "女", word: "여자", origin: "女子", gloss: "woman", alternates: [] });
   expect(view).toMatchObject({ hanja: "女", reading: "여", prompt: "woman" });
-  expect(Object.keys(view).sort()).toEqual(["hanja", "meaning", "prompt", "reading"]);
+  expect(Object.keys(view).sort()).toEqual(["hanja", "meaning", "prompt", "reading", "sounds"]);
   expect(view.meaning).not.toBe("");
+});
+
+test("the view lists every way the character can sound, whatever the answer uses", () => {
+  const sounds = (hanja: string, word: string, origin: string) => viewOf({ hanja, word, origin, gloss: "x", alternates: [] }).sounds;
+  expect(sounds("理", "이유", "理由")).toEqual(expect.arrayContaining(["이", "리"]));
+  expect(sounds("理", "원리", "原理")).toEqual(expect.arrayContaining(["이", "리"]));
+  expect(sounds("女", "여자", "女子")).toEqual(expect.arrayContaining(["여", "녀"]));
+  expect(sounds("老", "노인", "老人")).toEqual(expect.arrayContaining(["노", "로"]));
+  expect(sounds("率", "비율", "比率")).toEqual(expect.arrayContaining(["율", "률", "솔"]));
+  expect(sounds("親", "친절", "親切")).toEqual(["친"]);
 });
 
 test("the word and its alternates win, on any attempt", () => {

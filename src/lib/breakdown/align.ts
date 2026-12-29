@@ -31,19 +31,20 @@ function isSyllable(s: string) {
   return c >= SYLLABLE_BASE && c <= SYLLABLE_LAST;
 }
 
-/**
- * True if `syllable` is `reading` as written, or `reading` after the initial-sound rule
- * (두음 법칙: 녀→여, 리→이, 로→노; also covers 률→율 after vowels).
- */
-export function matchesReading(syllable: string, reading: string): boolean {
-  if (syllable === reading) return true;
-  if (!isSyllable(syllable) || !isSyllable(reading)) return false;
+/** `reading` after the initial-sound rule (두음 법칙: 녀→여, 리→이, 로→노; also covers 률→율 after vowels), or null if unaffected. */
+export function initialForm(reading: string): string | null {
+  if (!isSyllable(reading)) return null;
   const { initial, medial, final } = decompose(reading);
   const iy = I_OR_Y_VOWELS.has(medial);
   let shifted: number | null = null;
   if (initial === INITIAL_R) shifted = iy ? INITIAL_NG : INITIAL_N;
   else if (initial === INITIAL_N && iy) shifted = INITIAL_NG;
-  return shifted !== null && compose(shifted, medial, final) === syllable;
+  return shifted === null ? null : compose(shifted, medial, final);
+}
+
+/** True if `syllable` is `reading` as written, or after the initial-sound rule. */
+export function matchesReading(syllable: string, reading: string): boolean {
+  return syllable === reading || initialForm(reading) === syllable;
 }
 
 /** Pair each Hanja in `origin` with its syllable in `word`; fall back to the whole string when unsure. */

@@ -101,3 +101,8 @@ test("krdict's stray marks are not shown", () => {
 test("a misleading first translation is replaced in the game", () => {
   expect(buildPuzzles([e("문장", "文章", "good writer")])[0][0].gloss).toBe("sentence");
 });
+
+test("one-syllable words are not alternates, as the game doesn't accept them", () => {
+  const p = buildPuzzles([e("기념비", "紀念碑", "monument"), e("비", "碑", "monument"), e("비석", "碑石", "monument")])[0].find((p) => p.word === "기념비")!;
+  expect(p.alternates).toEqual(p.hanja === "碑" ? ["비석"] : []);
+});

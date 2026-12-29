@@ -1,6 +1,8 @@
 import { expect, test } from "vitest";
 import play from "../../../data/play.json";
 import { alignWord } from "../breakdown/align";
+import { viewOf } from "./game";
+import { checkGuess } from "./progress";
 import { MAX_ALTERNATES, type Puzzle } from "./puzzles";
 
 const rounds = play.rounds as Puzzle[][];
@@ -20,4 +22,11 @@ test("every puzzle is playable", () => {
       p.alternates.length <= MAX_ALTERNATES && !p.alternates.includes(p.word);
     expect(ok, p.word).toBe(true);
   }
+});
+
+test("no accepted answer is ever stopped before it is sent", () => {
+  const stopped = rounds.flat().flatMap((p) =>
+    [p.word, ...p.alternates].filter((w) => "problem" in checkGuess(w, [], viewOf(p))).map((w) => `${p.hanja} ${p.word}: ${w}`),
+  );
+  expect(stopped).toEqual([]);
 });
