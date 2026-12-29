@@ -106,3 +106,15 @@ test("one-syllable words are not alternates, as the game doesn't accept them", (
   const p = buildPuzzles([e("기념비", "紀念碑", "monument"), e("비", "碑", "monument"), e("비석", "碑石", "monument")])[0].find((p) => p.word === "기념비")!;
   expect(p.alternates).toEqual(p.hanja === "碑" ? ["비석"] : []);
 });
+
+test("的 is never the given character: the word gives another one", () => {
+  const all = [e("일시적", "一時的", "momentary"), e("사교적", "社交的", "sociable"), e("소극적", "消極的", "passive"), e("시적", "詩的", "poetic")];
+  const puzzles = buildPuzzles(all)[0];
+  expect(puzzles.map((p) => p.word)).toEqual(["일시적", "사교적", "소극적", "시적"]);
+  expect(puzzles.map((p) => p.hanja)).not.toContain("的");
+});
+
+test("a word is left out when 的 is its only usable character", () => {
+  const rivals = ["가", "나", "다", "라", "마", "바", "사"].map((w) => e(w, "詩", "poetic", "고급"));
+  expect(words([e("시적", "詩的", "poetic"), ...rivals])[0]).toEqual([]);
+});

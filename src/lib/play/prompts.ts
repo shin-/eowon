@@ -62,3 +62,6 @@ export const PROMPTS: Record<string, string> = {
   "온실 溫室": "greenhouse",
   "경지 境地": "level; stage",
 };
+
+/** Characters in too many words to be a clue. Their words stay in the game, but give another character. */
+export const TOO_COMMON = new Set(["的"]);

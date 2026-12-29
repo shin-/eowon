@@ -3,6 +3,7 @@ import play from "../../../data/play.json";
 import { alignWord } from "../breakdown/align";
 import { viewOf } from "./game";
 import { checkGuess } from "./progress";
+import { TOO_COMMON } from "./prompts";
 import { MAX_ALTERNATES, type Puzzle } from "./puzzles";
 
 const rounds = play.rounds as Puzzle[][];
@@ -29,4 +30,8 @@ test("no accepted answer is ever stopped before it is sent", () => {
     [p.word, ...p.alternates].filter((w) => "problem" in checkGuess(w, [], viewOf(p))).map((w) => `${p.hanja} ${p.word}: ${w}`),
   );
   expect(stopped).toEqual([]);
+});
+
+test("no puzzle gives a character that is too common to be a clue", () => {
+  expect(rounds.flat().filter((p) => TOO_COMMON.has(p.hanja)).map((p) => p.word)).toEqual([]);
 });

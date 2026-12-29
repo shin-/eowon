@@ -3,7 +3,7 @@ import { EXCLUDED, GLOSSES } from "../daily/curated";
 import { countUsage, type ExportEntry } from "../daily/export";
 import { cleanMeaning } from "../daily/select";
 import { lookupHanja } from "../hanja/data";
-import { NOT_FUN, PROMPTS } from "./prompts";
+import { NOT_FUN, PROMPTS, TOO_COMMON } from "./prompts";
 
 /** One round: write `word` from one of its Hanja and its translation. Alternates are also right. */
 export type Puzzle = { hanja: string; word: string; origin: string; gloss: string; alternates: string[] };
@@ -87,11 +87,15 @@ export function buildPuzzles(entries: ExportEntry[]): [Puzzle[], Puzzle[]] {
       .filter((p) => p.alternates.length <= MAX_ALTERNATES)
       // Answers have at least two syllables. Dropped only now, so that the lists, and so each day's words, stay the same.
       .map((p) => ({ ...p, alternates: p.alternates.filter((w) => w.length > 1) }));
-    if (choices.length === 0) continue;
-    seen.add(key(e));
     // Any fixed rule works; this one doesn't always favor the first character.
     const sum = Array.from(word).reduce((n, c) => n + c.charCodeAt(0), 0);
-    rounds[round].push(choices[sum % choices.length]);
+    const pick = (from: Puzzle[]): Puzzle | undefined => from[sum % from.length];
+    let puzzle = pick(choices);
+    // Picked again rather than filtered out above, so that words already giving another character keep it.
+    if (puzzle && TOO_COMMON.has(puzzle.hanja)) puzzle = pick(choices.filter((p) => !TOO_COMMON.has(p.hanja)));
+    if (!puzzle) continue;
+    seen.add(key(e));
+    rounds[round].push(puzzle);
   }
   return rounds;
 }
