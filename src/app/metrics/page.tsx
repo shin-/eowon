@@ -8,6 +8,7 @@ import { parsePeriod, type View } from "@/lib/metrics/dates";
 import { CACHE_KINDS, ERROR_KINDS } from "@/lib/metrics/events";
 import { getTelemetry } from "@/lib/metrics/recorder";
 import type { Ranked, Report } from "@/lib/metrics/report";
+import { ATTEMPTS } from "@/lib/play/types";
 
 export const metadata: Metadata = { title: "Metrics · Eowon", robots: { index: false, follow: false } };
 
@@ -99,6 +100,7 @@ function ReportView({ report }: { report: Report }) {
         hit rate <b>{pct(hits, misses)}</b> ({hits}/{hits + misses})
       </p>
       <div className="grid gap-4 md:grid-cols-2">
+        <GameStats game={report.game} />
         <RankTable title="Top searches" rows={report.topSearches} />
         <RankTable title="Not found" rows={report.topNotFound} />
         <section className={box}>
@@ -141,6 +143,59 @@ function ReportView({ report }: { report: Report }) {
         </section>
       </div>
     </>
+  );
+}
+
+function GameStats({ game }: { game: Report["game"] }) {
+  const th = "py-1 pl-2 text-right align-bottom font-normal";
+  const td = "py-1 pl-2 text-right tabular-nums";
+  return (
+    <section className={`${box} min-w-0 md:col-span-2`}>
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
+        <h2 className="font-semibold">Daily game</h2>
+        <p className="text-sm text-stone-500">by the player&apos;s date</p>
+      </div>
+      <p className="mb-2 text-sm text-stone-700 dark:text-stone-300">
+        Plays <b>{game.plays}</b> · Perfect games <b>{game.perfect}</b>
+      </p>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="text-stone-500">
+            <tr>
+              <td />
+              <th colSpan={ATTEMPTS} scope="colgroup" className={th}>
+                Solved on attempt
+              </th>
+              <td colSpan={3} />
+            </tr>
+            <tr>
+              <td />
+              {Array.from({ length: ATTEMPTS }, (_, i) => (
+                <th key={i} scope="col" className={th}>
+                  {i + 1}
+                </th>
+              ))}
+              <th scope="col" className={th}>Lost</th>
+              <th scope="col" className={th}>Solved</th>
+              <th scope="col" className={th}>Avg guesses</th>
+            </tr>
+          </thead>
+          <tbody>
+            {game.rounds.map((r, i) => (
+              <tr key={i} className="border-t border-stone-100 dark:border-stone-900">
+                <th scope="row" className="py-1 text-left font-normal whitespace-nowrap">Round {i + 1}</th>
+                {r.solvedOn.map((n, a) => (
+                  <td key={a} className={td}>{n}</td>
+                ))}
+                <td className={td}>{r.lost}</td>
+                <td className={td}>{r.successRate === null ? "—" : `${Math.round(r.successRate * 100)}%`}</td>
+                <td className={td}>{r.averageGuesses === null ? "—" : r.averageGuesses.toFixed(1)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
 
