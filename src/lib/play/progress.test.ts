@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { applyReply, checkGuess, clearGame, GAME_KEY, isAhead, isFinished, isLocalHost, isOver, loadGame, openRound, saveGame, type Game } from "./progress";
+import { applyReply, checkGuess, clearGame, GAME_KEY, isAhead, isFinished, isLocalHost, isOver, loadGame, openRound, playFlags, saveGame, type Game } from "./progress";
 import type { PlayReply, PuzzleView, Solution } from "./types";
 
 beforeEach(() => localStorage.clear());
@@ -144,4 +144,18 @@ test("the character's syllable counts when a compound adds ㅅ under it", () => 
   const car: PuzzleView = { hanja: "車", reading: "차", meaning: "car", prompt: "road", sounds: ["차", "거"] };
   expect(checkGuess("찻길", [], car)).toEqual({ guess: "찻길" });
   expect(checkGuess("창문", [], car)).toHaveProperty("problem");
+});
+
+test("playFlags: whether the game had an answer yet, and whether round 1 took one try", () => {
+  const miss1 = miss(null);
+  const lost: PlayReply = { correct: false, hint: null, solution };
+  const skips = applyReply(applyReply(start(), null, miss1), null, miss1);
+  const solved = applyReply(start(), "친절", win);
+  const flags = (answered: boolean, firstTry: boolean) => ({ answered, firstTry });
+  expect(playFlags(start())).toEqual(flags(false, false));
+  expect(playFlags(skips)).toEqual(flags(false, false));
+  expect(playFlags(applyReply(start(), "친구", miss1))).toEqual(flags(true, false));
+  expect(playFlags(openRound(solved, puzzle))).toEqual(flags(true, true));
+  expect(playFlags(openRound(applyReply(applyReply(start(), null, miss1), "친절", win), puzzle))).toEqual(flags(true, false));
+  expect(playFlags(openRound(applyReply(applyReply(skips, null, miss1), null, lost), puzzle))).toEqual(flags(false, false));
 });

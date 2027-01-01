@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dayKey } from "@/lib/day";
-import { applyReply, clearGame, GAME_KEY, isAhead, isFinished, isLocalHost, isOver, loadGame, openRound, saveGame, type Game } from "@/lib/play/progress";
+import { applyReply, clearGame, GAME_KEY, isAhead, isFinished, isLocalHost, isOver, loadGame, openRound, playFlags, saveGame, type Game } from "@/lib/play/progress";
 import { type PlayReply, type PlayRequest, type PuzzleView } from "@/lib/play/types";
 import { RoundPlay } from "./RoundPlay";
 import { RoundSummary } from "./RoundSummary";
@@ -97,7 +97,7 @@ export function PlayGame() {
     void run(async () => {
       const body: PlayRequest = {
         day: sent.day, round: sent.rounds.length, attempt: round.tries.length + 1,
-        hanja: round.puzzle.hanja, prompt: round.puzzle.prompt, guess,
+        hanja: round.puzzle.hanja, prompt: round.puzzle.prompt, guess, ...playFlags(sent),
       };
       const res = await fetch("/api/play", {
         method: "POST",
@@ -109,6 +109,19 @@ export function PlayGame() {
         // The word list was updated since this round was opened: start the round again with its new word.
         await loadRound({ ...sent, rounds: sent.rounds.slice(0, -1) });
         setProblem("Today's word has changed, so this round starts again.");
+        return;
+      }
+      if (res.status === 422) {
+        // The server only accepts days that are today somewhere, so sending this again can't work.
+        const day = today();
+        if (sent.day === day) {
+          setProblem("Your device's date looks wrong. Correct it, then try again.");
+          return;
+        }
+        const saved = loadGame(day);
+        if (saved) show(saved);
+        else await loadRound({ day, rounds: [] });
+        setProblem("That game was from another day. Here are today's words.");
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);

@@ -44,6 +44,15 @@ export function applyReply(game: Game, guess: string | null, reply: PlayReply): 
   return { ...game, rounds: [...game.rounds.slice(0, -1), next] };
 }
 
+/** What the server can't know about the game, sent with each attempt for the metrics. See `PlayRequest`. */
+export function playFlags(game: Game): { answered: boolean; firstTry: boolean } {
+  const first = game.rounds.at(0);
+  return {
+    answered: game.rounds.some((r) => r.tries.some((t) => t !== null)),
+    firstTry: first !== undefined && first.solved && first.tries.length === 1,
+  };
+}
+
 /** Whether `a` is further into the same day's game than `b`, as when another tab has played on. */
 export function isAhead(a: Game, b: Game): boolean {
   if (a.day !== b.day) return false;
