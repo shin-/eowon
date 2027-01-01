@@ -6,6 +6,12 @@ export function dayNumber(day: string): number | null {
   return date && Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000;
 }
 
+/** Whether `day` is within one calendar day of the server's date in UTC, as every time zone's date is. */
+export function isNearServerDate(day: string, now: Date): boolean {
+  const n = dayNumber(day);
+  return n !== null && Math.abs(n - Math.floor(now.getTime() / 86_400_000)) <= 1;
+}
+
 /** Where a day falls in a list of `length`: consecutive days walk it in order and wrap. Null for a bad date. */
 export function indexForDay(length: number, day: string): number | null {
   const n = dayNumber(day);
