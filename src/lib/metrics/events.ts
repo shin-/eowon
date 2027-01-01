@@ -1,4 +1,5 @@
 import { KrdictError } from "../krdict/types";
+import { ROUNDS, type PlayReply, type PlayRequest } from "../play/types";
 import type { WordResult } from "../service";
 
 export type ErrorKind = "limit" | "key" | "network" | "parse" | "config" | "other";
@@ -7,7 +8,9 @@ export type MetricEvent =
   | { type: "search"; word: string }
   | { type: "notfound"; word: string }
   | { type: "error"; kind: ErrorKind }
-  | { type: "cache"; kind: CacheKind; hit: boolean };
+  | { type: "cache"; kind: CacheKind; hit: boolean }
+  /** Counted under the player's day, which decides their words, not the server's. */
+  | { type: "game"; day: string; field: string };
 
 export const ERROR_KINDS: readonly ErrorKind[] = ["limit", "key", "network", "parse", "config", "other"];
 export const CACHE_KINDS: readonly CacheKind[] = ["word", "related"];
@@ -32,4 +35,16 @@ export function searchEvents(result: WordResult, q: string, src: string | undefi
   const length = Array.from(q).length;
   if (src === "metrics" || length === 0 || length > MAX_WORD_LENGTH) return [];
   return [{ type: result.status === "ok" ? "search" : "notfound", word: q }];
+}
+
+/** Events for one judged attempt of the daily game. Pages from before the flags existed only count rounds. */
+export function gameEvents(
+  turn: Pick<PlayRequest, "day" | "round" | "attempt" | "guess" | "answered" | "firstTry">,
+  reply: PlayReply,
+): MetricEvent[] {
+  const fields: string[] = [];
+  if (turn.guess !== null && turn.answered === false) fields.push("plays");
+  if (reply.solution) fields.push(`r${turn.round}:${reply.correct ? turn.attempt : "lost"}`);
+  if (turn.round === ROUNDS && turn.attempt === 1 && reply.correct && turn.firstTry) fields.push("perfect");
+  return fields.map((field) => ({ type: "game", day: turn.day, field }));
 }

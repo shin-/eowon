@@ -20,6 +20,8 @@ export function recordEvent(client: RedisLike, day: string, e: MetricEvent): Pro
       return client.hIncrBy(key(day, "error"), e.kind, 1);
     case "cache":
       return client.hIncrBy(key(day, "cache"), `${e.kind}:${e.hit ? "hit" : "miss"}`, 1);
+    case "game":
+      return client.hIncrBy(key(e.day, "game"), e.field, 1);
   }
 }
 
@@ -30,13 +32,14 @@ const scores = (rows: { value: string; score: number }[]) => Object.fromEntries(
 export function readDays(client: RedisLike, days: string[]): Promise<RawDay[]> {
   return Promise.all(
     days.map(async (day) => {
-      const [search, notfound, error, cache] = await Promise.all([
+      const [search, notfound, error, cache, game] = await Promise.all([
         client.zRangeWithScores(key(day, "search"), 0, -1),
         client.zRangeWithScores(key(day, "notfound"), 0, -1),
         client.hGetAll(key(day, "error")),
         client.hGetAll(key(day, "cache")),
+        client.hGetAll(key(day, "game")),
       ]);
-      return { search: scores(search), notfound: scores(notfound), error: numbers(error), cache: numbers(cache) };
+      return { search: scores(search), notfound: scores(notfound), error: numbers(error), cache: numbers(cache), game: numbers(game) };
     }),
   );
 }

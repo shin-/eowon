@@ -35,3 +35,10 @@ test("readDays round-trips into a report across days", async () => {
   expect(report.errors.network).toBe(1);
   expect(report.cache.word).toEqual({ hit: 1, miss: 0 });
 });
+
+test("game events go under the player's day, not the server's", async () => {
+  const r = fakeRedis();
+  await recordEvent(r, "2026-12-31", { type: "game", day: "2026-12-30", field: "plays" });
+  expect([...r.data.keys()]).toEqual(["eowon:m:2026-12-30:game"]);
+  expect((await readDays(r, ["2026-12-30"]))[0].game).toEqual({ plays: 1 });
+});

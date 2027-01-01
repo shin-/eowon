@@ -21,7 +21,13 @@ export type Solution = {
 };
 
 /** `hanja` and `prompt` say which puzzle the player sees, in case the list changed since. A null guess is a skip. */
-export type PlayRequest = { day: string; round: number; attempt: number; hanja: string; prompt: string; guess: string | null };
+export type PlayRequest = {
+  day: string; round: number; attempt: number; hanja: string; prompt: string; guess: string | null;
+  /** For the metrics, as the server remembers nothing: whether this game already had an answer before this attempt. */
+  answered?: boolean;
+  /** Also for the metrics: whether round 1 was solved on the first attempt. */
+  firstTry?: boolean;
+};
 
 /** `hint` is for the next attempt; `solution` comes only when the round is over. */
 export type PlayReply = { correct: boolean; hint: Hint; solution: Solution | null };
