@@ -108,6 +108,7 @@ export function PlayGame() {
       if (res.status === 409) {
         // The word list was updated since this round was opened: start the round again with its new word.
         await loadRound({ ...sent, rounds: sent.rounds.slice(0, -1) });
+        repliedAt.current = performance.now();
         setProblem("Today's word has changed, so this round starts again.");
         return;
       }
@@ -121,7 +122,8 @@ export function PlayGame() {
         const saved = loadGame(day);
         if (saved) show(saved);
         else await loadRound({ day, rounds: [] });
-        setProblem("That game was from another day. Here are today's words.");
+        repliedAt.current = performance.now();
+        setProblem(`That game was from another day. ${saved && isFinished(saved) ? "You've already played today's." : "Here are today's words."}`);
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -197,6 +199,7 @@ export function PlayGame() {
           {problem && <p role="alert" className="text-sm text-red-700 dark:text-red-400">{problem}</p>}
         </div>
       )}
+      {finished && problem && <p role="alert" className="text-center text-sm text-red-700 dark:text-red-400">{problem}</p>}
       {finished && <p className="text-center text-stone-700 dark:text-stone-300">Come back tomorrow for two new words.</p>}
       {/* The server never renders this: there is no game until the page has loaded. */}
       {isLocalHost(window.location.hostname) && (
